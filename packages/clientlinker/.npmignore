@@ -10,3 +10,4 @@ coverage
 benchmark
 src
 tsconfig.json
+jest.config.js

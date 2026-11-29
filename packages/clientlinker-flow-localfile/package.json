@@ -8,7 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "prepare": "npm run build",
     "pretest": "npm run build",
-    "test": "cross-env DEBUG=clientlinker-flow-localfile* mocha test/test_*"
+    "test": "cross-env DEBUG=clientlinker-flow-localfile* jest"
   },
   "keywords": [
     "clientlinker",
@@ -26,9 +26,7 @@
     "@types/debug": "^4.1.13",
     "@types/node": "^20.19.43",
     "clientlinker": "^13.1.4",
-    "cross-env": "^7.0.3",
-    "expect.js": "^0.3.1",
-    "mocha": "^8.4.0"
+    "cross-env": "^7.0.3"
   },
   "repository": {
     "type": "git",

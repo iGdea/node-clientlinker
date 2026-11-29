@@ -11,3 +11,4 @@ benchmark
 docs
 src
 tsconfig.json
+jest.config.js

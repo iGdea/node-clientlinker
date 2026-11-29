@@ -6,6 +6,10 @@
     "publish": {
       "ignoreChanges": [
         "test/*",
+        "**/*.test.ts",
+        "**/test_utils.ts",
+        "**/__fixtures__/**",
+        "jest.config.js",
         "*.md"
       ]
     },

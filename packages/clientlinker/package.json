@@ -8,7 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "prepare": "npm run build",
     "pretest": "npm run build",
-    "test": "cross-env DEBUG=clientlinker* mocha test/test_*"
+    "test": "cross-env DEBUG=clientlinker* jest"
   },
   "keywords": [
     "client",
@@ -43,8 +43,6 @@
     "async-statistic": "^1.1.0",
     "clientlinker-flow-confighandler-test": "^3.1.3",
     "cross-env": "^7.0.3",
-    "expect.js": "^0.3.1",
-    "mkdirp": "^1.0.4",
-    "mocha": "^8.4.0"
+    "mkdirp": "^1.0.4"
   }
 }
