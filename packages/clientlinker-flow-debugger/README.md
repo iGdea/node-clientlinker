@@ -55,17 +55,8 @@ linker.run('client.clientHanlder', null, {id: 13})
 
 ## 5.x
 
-* The package entry now exports `debuggerFlow` instead of the installer function.
-
-  ```javascript
-  // before
-  linker.flow('debugger', require('clientlinker-flow-debugger'));
-
-  // after
-  linker.flow('debugger', require('clientlinker-flow-debugger').debuggerFlow);
-  ```
-
-* Deep imports are compiled to `dist/` (`flow/*` -> `dist/flow/*`). `dist/flow/debugger` exports `debuggerHandler` (was a callable module).
+* The package entry no longer exports the installer function directly; it is now the named export `debuggerFlow`.
+* Deep imports moved from `flow/*` to `dist/flow/*`; `dist/flow/debugger` is a named export, not a callable module.
 
 [npm-image]: https://img.shields.io/npm/v/clientlinker-flow-debugger.svg
 [downloads-image]: https://img.shields.io/npm/dm/clientlinker-flow-debugger.svg

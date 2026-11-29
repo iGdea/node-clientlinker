@@ -84,37 +84,14 @@ linker.run('mail.read', userid, {mailid: 'xxxx'}, options)
 
 ### 14.x
 
-All packages are rewritten in TypeScript and now use named exports.
-
-* `clientlinker` no longer exports the factory function directly:
-
-  ```javascript
-  // before
-  var clientlinker = require('clientlinker');
-
-  // after
-  var { clientlinker, parseAction } = require('clientlinker');
-  ```
-
-  `clientlinker.util` is removed; `parseAction` is a named export.
-
-* Flow packages no longer export the installer function directly. Use `confighandlerFlow`, `debuggerFlow`, `httpproxyFlow`, `localfileFlow`, `loggerFlow`, `mysqlFlow` or `pkghandlerFlow`:
-
-  ```javascript
-  // before
-  linker.flow('httpproxy', require('clientlinker-flow-httpproxy'));
-
-  // after
-  linker.flow('httpproxy', require('clientlinker-flow-httpproxy').httpproxyFlow);
-  ```
-
-* `clientlinker-flow-httpproxy` route exports are now `httpproxyRoute`, `routeExpress` and `routeKoa` (was `.route`, `.route.express` and `.route.koa`).
-
-* `clientlinker-flow-confighandler-test` exports `runClientHandler`, `confighandlerFlow` and `pkghandlerFlow` (was `.run` and `.flows.*`). Its entry requires `@jest/globals`; outside Jest import `dist/flows/*` directly.
-
-* All packages compile to `dist/`. Add the `dist/` prefix to deep imports, such as `clientlinker/lib/*` -> `clientlinker/dist/lib/*`. Deep modules use named exports instead of a callable module, `src` is not published, and `.d.ts` files are included.
-
-* All packages require a major version bump.
+* `clientlinker` no longer exports a callable factory; the entry is now an object with named exports, and `clientlinker.util` is removed.
+* Flow packages no longer export the installer function as the module itself; the old default export is replaced by named `*Flow` exports.
+* `clientlinker-flow-httpproxy` no longer exports `.route`, `.route.express` or `.route.koa`; route helpers are named exports now.
+* `clientlinker-flow-confighandler-test` no longer exports `.run` or `.flows.*`; `run` is now `runClientHandler` and the flows are named exports. Its entry requires `@jest/globals`.
+* All packages now build to `dist/`; old deep paths such as `flow/*`, `lib/*` and `route/*` no longer exist, and deep modules are named exports.
+* `src` is not published; packages include compiled JavaScript and `.d.ts` files.
+* `options.customFlows` is removed; custom flows are only supported through `linker.flow`.
+* `options.clientDefaultOptions` is removed; `options.defaults` is the only default-options key.
 
 ### 13.x
 
@@ -161,25 +138,23 @@ Remove `retry` event of `runtime`. Add `retry` event of `linker`.
 
 ### 7.x
 
- * Remove all sys flow. Please install and loadFlow for
-  `httpproxy` `confighandler` `pkghandler` `debugger` `localfile` `logger`
+ * Remove all sys flow: `httpproxy` `confighandler` `pkghandler` `debugger` `localfile` `logger` are no longer built in.
  * Move `proxyRoute` of `linker` to `clientlinker-flow-httpproxy` pkg.
- * `anyToError(err, runner)` instead of `anyToError(err, runtime)`. You can get `runtime` with `runner.runtime`.
- * `err.fromClient` instead of `err.CLIENTLINKER_CLIENT`. `err.fromClientMethod` install of `err.CLIENTLINKER_ACTION`.
- * Remove `linker.run().runtime` & `linker.run().runtimePromise`. You can get `runtime` width `linker.lastRuntime` after `linker.run`.
+ * `anyToError` second argument changed from `runtime` to `runner`.
+ * `err.fromClient`/`err.fromClientMethod` replace `err.CLIENTLINKER_CLIENT`/`err.CLIENTLINKER_ACTION`.
+ * Remove `linker.run().runtime` and `linker.run().runtimePromise`.
 
 
 ### 6.x
 
- * If flow handler return a Promise, it bind callback auto.
- * Running `callback.next` like `callback.next(true)`. Use `callback.nextAndResolve()` instead of previous caller.
-
-If you do not modify custom flow and use `callback.next` in flow, the rpc will timeout.
+ * A flow handler returning a Promise binds the callback automatically.
+ * `callback.next` now needs `callback.next(true)`; `callback.nextAndResolve()` is removed.
+ * `callback.next()` without `true` in a custom flow causes the rpc to time out.
 
 
 ### 5.x
 
- * Please upgrade server first, if you are using `httpproxy` flow
+ * The `httpproxy` protocol changed; server and client must be upgraded together.
 
 
 [npm-image]: https://img.shields.io/npm/v/clientlinker.svg

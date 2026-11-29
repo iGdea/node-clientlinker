@@ -62,28 +62,9 @@ linker.run('client.clientHanlder', null, {id: 13})
 
 ## 8.x
 
-* The package entry now exports `httpproxyFlow` instead of the installer function.
-
-  ```javascript
-  // before
-  linker.flow('httpproxy', require('clientlinker-flow-httpproxy'));
-
-  // after
-  linker.flow('httpproxy', require('clientlinker-flow-httpproxy').httpproxyFlow);
-  ```
-
-* Route exports changed:
-
-  ```javascript
-  // before
-  var route = require('clientlinker-flow-httpproxy').route;
-  // route.express, route.koa
-
-  // after
-  var { httpproxyRoute, routeExpress, routeKoa } = require('clientlinker-flow-httpproxy');
-  ```
-
-* Deep imports are compiled to `dist/` (`flow/*` -> `dist/flow/*`, `lib/*` -> `dist/lib/*`, `route/*` -> `dist/route/*`) and use named exports. For example, `dist/flow/httpproxy` exports `httpproxy` and its helpers without the old `*_` suffix, and `dist/lib/json` exports `jsonStringify` and `jsonParse` (was `stringify` and `parse`).
+* The package entry no longer exports the installer function directly; it is now the named export `httpproxyFlow`.
+* `.route`, `.route.express` and `.route.koa` are removed; route helpers are now the named exports `httpproxyRoute`, `routeExpress` and `routeKoa`.
+* Deep imports moved from `flow/*`, `lib/*` and `route/*` to `dist/*`; `dist/lib/json` exports `jsonStringify`/`jsonParse` instead of `stringify`/`parse`.
 
 [npm-image]: https://img.shields.io/npm/v/clientlinker-flow-httpproxy.svg
 [downloads-image]: https://img.shields.io/npm/dm/clientlinker-flow-httpproxy.svg

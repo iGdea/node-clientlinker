@@ -53,17 +53,8 @@ linker.run('client.clientHanlder', null, {id: 13})
 
 ## 6.x
 
-* The package entry now exports `loggerFlow` instead of the installer function.
-
-  ```javascript
-  // before
-  linker.flow('logger', require('clientlinker-flow-logger'));
-
-  // after
-  linker.flow('logger', require('clientlinker-flow-logger').loggerFlow);
-  ```
-
-* Deep imports are compiled to `dist/` (`flow/*` -> `dist/flow/*`). `dist/flow/logger` exports `logger` (was a callable module).
+* The package entry no longer exports the installer function directly; it is now the named export `loggerFlow`.
+* Deep imports moved from `flow/*` to `dist/flow/*`; `dist/flow/logger` is a named export, not a callable module.
 
 [npm-image]: https://img.shields.io/npm/v/clientlinker-flow-logger.svg
 [downloads-image]: https://img.shields.io/npm/dm/clientlinker-flow-logger.svg
