@@ -82,7 +82,7 @@ linker.run('mail.read', userid, {mailid: 'xxxx'}, options)
 
 ## Upgrade
 
-### 11.x.x => 12.0.0
+### 12.x
 
  * remove `andToError`
  * remove ext errinfo of `expandError`
@@ -90,7 +90,7 @@ linker.run('mail.read', userid, {mailid: 'xxxx'}, options)
  * remove `retry` event
  * remove `runtime.tmp`
 
-### 10x
+### 10.x
 
 Remove deps handlers
 
@@ -118,7 +118,7 @@ Remove callback handlers of `flow.run(runtime, callback)`
 Remove `retry` event of `runtime`. Add `retry` event of `linker`.
 
 
-### 6.x.x => 7.0.0
+### 7.x
 
  * Remove all sys flow. Please install and loadFlow for
   `httpproxy` `confighandler` `pkghandler` `debugger` `localfile` `logger`
@@ -128,7 +128,7 @@ Remove `retry` event of `runtime`. Add `retry` event of `linker`.
  * Remove `linker.run().runtime` & `linker.run().runtimePromise`. You can get `runtime` width `linker.lastRuntime` after `linker.run`.
 
 
-### 5.x.x => 6.0.0
+### 6.x
 
  * If flow handler return a Promise, it bind callback auto.
  * Running `callback.next` like `callback.next(true)`. Use `callback.nextAndResolve()` instead of previous caller.
@@ -136,7 +136,7 @@ Remove `retry` event of `runtime`. Add `retry` event of `linker`.
 If you do not modify custom flow and use `callback.next` in flow, the rpc will timeout.
 
 
-### 4.x.x => 5.0.0
+### 5.x
 
  * Please upgrade server first, if you are using `httpproxy` flow
 

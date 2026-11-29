@@ -1,13 +1,13 @@
 import { basename, join } from 'path';
 import { spawnSync } from 'child_process';
-import { sync as globSync } from 'glob';
+import { sync as globbySync } from 'globby';
 
 const VERSIONS_DIR = join(__dirname, '../versions');
 
-const versions = globSync('*', { cwd: VERSIONS_DIR })
+const versions = globbySync('*', { cwd: VERSIONS_DIR, onlyDirectories: true })
 	.map(v => +v)
 	.sort((a, b) => a > b ? -1 : 1);
-const taskFiles = globSync('*.js', { cwd: join(__dirname, 'run'), absolute: true });
+const taskFiles = globbySync('*.js', { cwd: join(__dirname, 'run'), absolute: true });
 
 taskFiles.forEach(taskfile => {
 	versions.forEach(version => {
