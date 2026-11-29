@@ -62,6 +62,22 @@ linker.run('mysqlCustomClient.subKeys', null, {
 ```
 
 
+# Upgrade
+
+## 7.x
+
+* The package entry now exports `mysqlFlow` instead of the installer function.
+
+  ```javascript
+  // before
+  linker.flow('mysql', require('clientlinker-flow-mysql'));
+
+  // after
+  linker.flow('mysql', require('clientlinker-flow-mysql').mysqlFlow);
+  ```
+
+* Deep imports are compiled to `dist/`. `dist/flow/mysql` now exports `mysqlHandler` (was `.flow`), `methods` and `translateValues` (was `._test.translateValues`).
+
 [npm-image]: https://img.shields.io/npm/v/clientlinker-flow-mysql.svg
 [downloads-image]: https://img.shields.io/npm/dm/clientlinker-flow-mysql.svg
 [npm-url]: https://www.npmjs.org/package/clientlinker-flow-mysql

@@ -43,6 +43,22 @@ linker.run('client.js', null, {id: 13})
 ```
 
 
+# Upgrade
+
+## 5.x
+
+* The package entry now exports `localfileFlow` instead of the installer function.
+
+  ```javascript
+  // before
+  linker.flow('localfile', require('clientlinker-flow-localfile'));
+
+  // after
+  linker.flow('localfile', require('clientlinker-flow-localfile').localfileFlow);
+  ```
+
+* Deep imports are compiled to `dist/` and use named exports: `dist/flow/localfile` exports `localfile` and `parseContent` (was a callable module).
+
 [npm-image]: https://img.shields.io/npm/v/clientlinker-flow-localfile.svg
 [downloads-image]: https://img.shields.io/npm/dm/clientlinker-flow-localfile.svg
 [npm-url]: https://www.npmjs.org/package/clientlinker-flow-localfile

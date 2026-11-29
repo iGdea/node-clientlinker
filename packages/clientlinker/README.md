@@ -82,15 +82,53 @@ linker.run('mail.read', userid, {mailid: 'xxxx'}, options)
 
 ## Upgrade
 
-### 12.x
+### 14.x
 
- * remove `andToError`
- * remove ext errinfo of `expandError`
+All packages are rewritten in TypeScript and now use named exports.
+
+* `clientlinker` no longer exports the factory function directly:
+
+  ```javascript
+  // before
+  var clientlinker = require('clientlinker');
+
+  // after
+  var { clientlinker, parseAction } = require('clientlinker');
+  ```
+
+  `clientlinker.util` is removed; `parseAction` is a named export.
+
+* Flow packages no longer export the installer function directly. Use `confighandlerFlow`, `debuggerFlow`, `httpproxyFlow`, `localfileFlow`, `loggerFlow`, `mysqlFlow` or `pkghandlerFlow`:
+
+  ```javascript
+  // before
+  linker.flow('httpproxy', require('clientlinker-flow-httpproxy'));
+
+  // after
+  linker.flow('httpproxy', require('clientlinker-flow-httpproxy').httpproxyFlow);
+  ```
+
+* `clientlinker-flow-httpproxy` route exports are now `httpproxyRoute`, `routeExpress` and `routeKoa` (was `.route`, `.route.express` and `.route.koa`).
+
+* `clientlinker-flow-confighandler-test` exports `runClientHandler`, `confighandlerFlow` and `pkghandlerFlow` (was `.run` and `.flows.*`). Its entry requires `@jest/globals`; outside Jest import `dist/flows/*` directly.
+
+* All packages compile to `dist/`. Add the `dist/` prefix to deep imports, such as `clientlinker/lib/*` -> `clientlinker/dist/lib/*`. Deep modules use named exports instead of a callable module, `src` is not published, and `.d.ts` files are included.
+
+* All packages require a major version bump.
+
+### 13.x
+
  * remove `callback` param of `clientlinker.run` and `clientlinker.runIn`
+ * `clientlinker.runIn` signature changed to `runIn(action, query, body, options, env)`; the old `runIn([action, query, body, callback, options], source, env)` is removed
  * remove `retry` event
  * remove `runtime.tmp`
 
-### 10.x
+### 12.x
+
+ * remove `anyToError` option and `linker.anyToError`
+ * remove ext errinfo of `expandError`
+
+### 11.x
 
 Remove deps handlers
 
@@ -117,6 +155,9 @@ Remove callback handlers of `flow.run(runtime, callback)`
 
 Remove `retry` event of `runtime`. Add `retry` event of `linker`.
 
+### 10.x
+
+ * remove timing: `runtime.timing`, `runtime.navigationStart`, `runner.startTime`, `runner.endTime`, and `timing` in `toJSON()`
 
 ### 7.x
 

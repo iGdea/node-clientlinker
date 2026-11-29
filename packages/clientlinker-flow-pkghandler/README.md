@@ -42,6 +42,22 @@ linker.run('client.method', null, {id: 13})
 ```
 
 
+# Upgrade
+
+## 5.x
+
+* The package entry now exports `pkghandlerFlow` instead of the installer function.
+
+  ```javascript
+  // before
+  linker.flow('pkghandler', require('clientlinker-flow-pkghandler'));
+
+  // after
+  linker.flow('pkghandler', require('clientlinker-flow-pkghandler').pkghandlerFlow);
+  ```
+
+* Deep imports are compiled to `dist/` and use named exports: `dist/flow/pkghandler` exports `pkghandler` and `initClient` (was a callable module).
+
 [npm-image]: https://img.shields.io/npm/v/clientlinker-flow-pkghandler.svg
 [downloads-image]: https://img.shields.io/npm/dm/clientlinker-flow-pkghandler.svg
 [npm-url]: https://www.npmjs.org/package/clientlinker-flow-pkghandler

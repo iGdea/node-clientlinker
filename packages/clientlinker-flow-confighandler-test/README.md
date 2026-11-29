@@ -57,6 +57,31 @@ import { pkghandlerFlow } from 'clientlinker-flow-confighandler-test/dist/flows/
 ```
 
 
+# Upgrade
+
+## 4.x
+
+* Entry exports changed:
+
+  * `run` -> `runClientHandler`
+  * `run.tests` -> `tests`
+  * `flows.confighandler` -> `confighandlerFlow`
+  * `flows.pkghandler` -> `pkghandlerFlow`
+
+  ```javascript
+  // before
+  var test = require('clientlinker-flow-confighandler-test');
+  test.run(linker);
+
+  // after
+  var { runClientHandler } = require('clientlinker-flow-confighandler-test');
+  runClientHandler(linker);
+  ```
+
+* The entry requires `@jest/globals` and can only be loaded in a Jest environment. Outside Jest, import `dist/flows/*` directly.
+
+* Deep imports are compiled to `dist/` (`flows/*` -> `dist/flows/*`, `lib/*` -> `dist/lib/*`); `dist/lib/methods` uses named method exports, and the old methods object is `dist/lib/confighandler_methods`.
+
 [npm-image]: https://img.shields.io/npm/v/clientlinker-flow-confighandler-test.svg
 [downloads-image]: https://img.shields.io/npm/dm/clientlinker-flow-confighandler-test.svg
 [npm-url]: https://www.npmjs.org/package/clientlinker-flow-confighandler-test

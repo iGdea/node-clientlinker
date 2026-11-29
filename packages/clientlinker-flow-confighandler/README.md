@@ -48,6 +48,22 @@ linker.run('client.clientHanlder', null, {id: 13})
 ```
 
 
+# Upgrade
+
+## 5.x
+
+* The package entry now exports `confighandlerFlow` instead of the installer function.
+
+  ```javascript
+  // before
+  linker.flow('confighandler', require('clientlinker-flow-confighandler'));
+
+  // after
+  linker.flow('confighandler', require('clientlinker-flow-confighandler').confighandlerFlow);
+  ```
+
+* Deep imports are compiled to `dist/` (`flow/*` -> `dist/flow/*`). `dist/flow/confighandler` exports `confighandler` (was a callable module).
+
 [npm-image]: https://img.shields.io/npm/v/clientlinker-flow-confighandler.svg
 [downloads-image]: https://img.shields.io/npm/dm/clientlinker-flow-confighandler.svg
 [npm-url]: https://www.npmjs.org/package/clientlinker-flow-confighandler
