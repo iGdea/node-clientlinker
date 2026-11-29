@@ -12,11 +12,6 @@ function methodHandler(): Promise<void> {
 }
 
 export const linker = clientlinker({
-	customFlows: {
-		next(runtime, callback) {
-			return callback.next();
-		}
-	},
 	clients: {
 		client: {
 			flows: ['confighandler'],
@@ -33,4 +28,7 @@ export const linker = clientlinker({
 	}
 });
 
+linker.flow('next', flow => {
+	flow.run = (runtime, callback) => callback.next();
+});
 linker.flow('confighandler', confighandlerFlow);

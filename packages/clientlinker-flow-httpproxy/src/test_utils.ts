@@ -49,13 +49,12 @@ export function initSvrLinker(options: LinkerOptions = {}) {
 	options.clients.client_its = {
 		confighandler: methods
 	};
-	options.customFlows || (options.customFlows = {});
-	options.customFlows.custom = function(runtime, callback) {
-		return callback.next();
-	};
 
 	let svr: Server;
 	const linker = clientlinker(options);
+	linker.flow('custom', flow => {
+		flow.run = (runtime, callback) => callback.next();
+	});
 	linker.flow('httpproxy', httpproxyFlow);
 	linker.flow('confighandler', confighandlerFlow);
 

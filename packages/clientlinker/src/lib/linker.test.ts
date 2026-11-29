@@ -40,17 +40,6 @@ describe('#base', () => {
 		});
 	});
 
-	it('#custom flow', () => {
-		const linker = clientlinker({
-			flows: ['custom', 'custom2'],
-			customFlows: {
-				custom: function custom() {}
-			}
-		});
-
-		expect(Object.keys(linker.flows)).toHaveLength(1);
-	});
-
 	it('#pkg clients', async () => {
 		const linker1 = clientlinker({
 			flows: ['pkghandler'],
@@ -101,12 +90,12 @@ describe('#base', () => {
 	it('#clientrun', async () => {
 		let runned = false;
 		const linker = clientlinker({
-			flows: ['custom'],
-			customFlows: {
-				custom: function custom() {
-					runned = true;
-				}
-			}
+			flows: ['custom']
+		});
+		linker.flow('custom', flow => {
+			flow.run = function() {
+				runned = true;
+			};
 		});
 
 		linker.client('client', { flows: ['custom'] });
@@ -219,14 +208,14 @@ describe('#run_error', () => {
 	it('#from flow run', async () => {
 		const linker = clientlinker({
 			flows: ['custom'],
-			customFlows: {
-				custom: function() {
-					throw new Error('from flow run');
-				}
-			},
 			clients: {
 				client: null as any
 			}
+		});
+		linker.flow('custom', flow => {
+			flow.run = function() {
+				throw new Error('from flow run');
+			};
 		});
 		linker.flow('confighandler', confighandlerFlow);
 
@@ -241,12 +230,6 @@ describe('#run_error', () => {
 			let runTimes = 0;
 			const linker = clientlinker({
 				flows: ['timingCheck', 'confighandler'],
-				customFlows: {
-					timingCheck: function(runtime, callback) {
-						runTimes++;
-						return callback.next();
-					}
-				},
 				defaults: {
 					retry: 5
 				},
@@ -261,6 +244,12 @@ describe('#run_error', () => {
 					}
 				}
 			});
+			linker.flow('timingCheck', flow => {
+				flow.run = (runtime, callback) => {
+					runTimes++;
+					return callback.next();
+				};
+			});
 			linker.flow('confighandler', confighandlerFlow);
 
 			const data = await linker.run('client.method');
@@ -272,12 +261,6 @@ describe('#run_error', () => {
 			let runTimes = 0;
 			const linker = clientlinker({
 				flows: ['timingCheck', 'confighandler'],
-				customFlows: {
-					timingCheck: function(runtime, callback) {
-						runTimes++;
-						return callback.next();
-					}
-				},
 				clients: {
 					client: {
 						confighandler: {
@@ -291,6 +274,12 @@ describe('#run_error', () => {
 						}
 					}
 				}
+			});
+			linker.flow('timingCheck', flow => {
+				flow.run = (runtime, callback) => {
+					runTimes++;
+					return callback.next();
+				};
 			});
 			linker.flow('confighandler', confighandlerFlow);
 

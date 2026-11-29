@@ -17,14 +17,14 @@ describe('#runtime', () => {
 	it('#debug', async () => {
 		const linker = clientlinker({
 			flows: ['custom1'],
-			customFlows: {
-				custom1(runtime) {
-					runtime.debug('key1', 21);
-				}
-			},
 			clients: {
 				client: null as any
 			}
+		});
+		linker.flow('custom1', flow => {
+			flow.run = runtime => {
+				runtime.debug('key1', 21);
+			};
 		});
 
 		const promise = linker.run('client.method');
@@ -47,15 +47,15 @@ describe('#runtime', () => {
 	it('#toJSON', async () => {
 		const linker = clientlinker({
 			flows: ['custom1', 'custom2'],
-			customFlows: {
-				custom1: function(runtime, callback) {
-					return callback.next();
-				},
-				custom2: function() {}
-			},
 			clients: {
 				client: null as any
 			}
+		});
+		linker.flow('custom1', flow => {
+			flow.run = (runtime, callback) => callback.next();
+		});
+		linker.flow('custom2', flow => {
+			flow.run = function() {};
 		});
 
 		const promise = linker.run(

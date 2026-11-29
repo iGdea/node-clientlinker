@@ -1,21 +1,17 @@
 import { each, map } from 'lodash';
 import createDebug from 'debug';
 import { Client, ClientOptions } from './client';
-import { Flow, FlowRunHandler, FlowMethodsHandler } from './flow';
+import { Flow } from './flow';
 import { ClientRuntime } from './runtime/client_runtime';
 import { newNotFoundError, parseAction } from './utils';
 
 const debug = createDebug('clientlinker:linker');
 const pkg: { version: string } = require('../../package.json');
 
-export type CustomFlowHandler = FlowRunHandler & { methods?: FlowMethodsHandler };
-
 export interface LinkerOptions {
 	flows?: string[];
 	defaults?: ClientOptions;
-	clientDefaultOptions?: ClientOptions;
 	clients?: Record<string, ClientOptions>;
-	customFlows?: Record<string, CustomFlowHandler>;
 	[key: string]: any;
 }
 

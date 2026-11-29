@@ -50,12 +50,12 @@ describe('#httpproxy', () => {
 		describe('#5xx', () => {
 			initTestSvrLinker();
 			const linker = initLinker({
-				flows: ['custom'],
-				customFlows: {
-					custom: function custom(runtime) {
-						return postDataResolve(buildRequestParams(runtime));
-					}
-				}
+				flows: ['custom']
+			});
+			linker.flow('custom', flow => {
+				flow.run = function(runtime) {
+					return postDataResolve(buildRequestParams(runtime));
+				};
 			});
 
 			const linker2 = initLinker();
@@ -93,15 +93,15 @@ describe('#httpproxy', () => {
 		describe('#5xx_parse', () => {
 			initTestSvrLinker();
 			const linker = initLinker({
-				flows: ['custom'],
-				customFlows: {
-					custom: function custom(runtime) {
-						const opts = buildRequestParams(runtime);
-						opts.body = '{dd';
+				flows: ['custom']
+			});
+			linker.flow('custom', flow => {
+				flow.run = function(runtime) {
+					const opts = buildRequestParams(runtime);
+					opts.body = '{dd';
 
-						return postDataResolve(opts);
-					}
-				}
+					return postDataResolve(opts);
+				};
 			});
 
 			it('#err', async () => {
@@ -141,21 +141,21 @@ describe('#httpproxy', () => {
 							flows: ['custom'],
 							defaults: {
 								httpproxyKey
-							},
-							customFlows: {
-								custom: function custom(runtime) {
-									const opts = buildRequestParams(runtime);
-
-									if (key) {
-										opts.headers['XH-Httpproxy-Key2'] = key;
-									} else if (key === null) {
-										delete opts.headers['XH-Httpproxy-Key'];
-										delete opts.headers['XH-Httpproxy-Key2'];
-									}
-
-									return postDataResolve(opts);
-								}
 							}
+						});
+						linker.flow('custom', flow => {
+							flow.run = function(runtime) {
+								const opts = buildRequestParams(runtime);
+
+								if (key) {
+									opts.headers['XH-Httpproxy-Key2'] = key;
+								} else if (key === null) {
+									delete opts.headers['XH-Httpproxy-Key'];
+									delete opts.headers['XH-Httpproxy-Key2'];
+								}
+
+								return postDataResolve(opts);
+							};
 						});
 
 						const data = await linker.run('client_its.method');
@@ -176,14 +176,14 @@ describe('#httpproxy', () => {
 						flows: ['custom'],
 						defaults: {
 							httpproxyKey
-						},
-						customFlows: {
-							custom: function custom(runtime) {
-								if (!firstOtps) firstOtps = buildRequestParams(runtime);
-
-								return postDataResolve(firstOtps);
-							}
 						}
+					});
+					linker.flow('custom', flow => {
+						flow.run = function(runtime) {
+							if (!firstOtps) firstOtps = buildRequestParams(runtime);
+
+							return postDataResolve(firstOtps);
+						};
 					});
 
 					const data1 = await linker.run('client_its.method');
@@ -202,15 +202,15 @@ describe('#httpproxy', () => {
 						flows: ['custom'],
 						defaults: {
 							httpproxyKey
-						},
-						customFlows: {
-							custom: function custom(runtime) {
-								const opts = buildRequestParams(runtime);
-								opts.body = opts.body.replace(/\t/g, '  ');
-
-								return postDataResolve(opts);
-							}
 						}
+					});
+					linker.flow('custom', flow => {
+						flow.run = function(runtime) {
+							const opts = buildRequestParams(runtime);
+							opts.body = opts.body.replace(/\t/g, '  ');
+
+							return postDataResolve(opts);
+						};
 					});
 
 					const data = await linker.run('client_its.method');
@@ -282,19 +282,19 @@ describe('#httpproxy', () => {
 
 	describe('#env', () => {
 		describe('#httpproxyHeader', () => {
-			initTestSvrLinker({
+			const svrLinker = initTestSvrLinker({
 				clients: {
 					client_svr_customflow: {
 						flows: ['it_customflow']
 					}
-				},
-				customFlows: {
-					it_customflow: function custom(runtime) {
-						return {
-							httpproxyHeaders: runtime.env.httpproxyHeaders
-						};
-					}
 				}
+			});
+			svrLinker.flow('it_customflow', flow => {
+				flow.run = function(runtime) {
+					return {
+						httpproxyHeaders: runtime.env.httpproxyHeaders
+					};
+				};
 			});
 
 			it('#httpproxyHeader', async () => {
@@ -317,19 +317,19 @@ describe('#httpproxy', () => {
 		});
 
 		describe('#httpproxyQuery', () => {
-			initTestSvrLinker({
+			const svrLinker = initTestSvrLinker({
 				clients: {
 					client_svr_customflow: {
 						flows: ['it_customflow']
 					}
-				},
-				customFlows: {
-					it_customflow: function custom(runtime) {
-						return {
-							httpproxyQuery: runtime.env.httpproxyQuery
-						};
-					}
 				}
+			});
+			svrLinker.flow('it_customflow', flow => {
+				flow.run = function(runtime) {
+					return {
+						httpproxyQuery: runtime.env.httpproxyQuery
+					};
+				};
 			});
 
 			it('#httpproxyQuery', async () => {

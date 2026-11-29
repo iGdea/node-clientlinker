@@ -32,12 +32,10 @@
   },
   "dependencies": {
     "debug": "^4.3.1",
-    "depd": "^2.0.0",
     "lodash": "^4.17.21"
   },
   "devDependencies": {
     "@types/debug": "^4.1.13",
-    "@types/depd": "^1.1.38",
     "@types/lodash": "^4.17.28",
     "@types/node": "^20.19.43",
     "async-statistic": "^1.1.0",
