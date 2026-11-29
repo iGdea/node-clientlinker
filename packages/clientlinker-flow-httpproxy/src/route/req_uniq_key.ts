@@ -1,6 +1,6 @@
 import { promisify } from 'util';
 import getRawBody from 'raw-body';
-import aesid from 'aesid';
+import { AesId } from 'aesid';
 import type { IncomingMessage } from 'http';
 import type { Client, Linker } from 'clientlinker';
 import type { AesObj, RouteOutput } from './types';
@@ -36,9 +36,8 @@ function getAesObj(client: Client): AesObj {
 	let aesObj: AesObj = client.cache.httpproxyAesObj;
 
 	if (!aesObj) {
-		aesObj = client.cache.httpproxyAesObj = aesid(
-			client.options.httpproxyKey || 'httpproxy@key',
-			{ userid: false }
+		aesObj = client.cache.httpproxyAesObj = new AesId(
+			client.options.httpproxyKey || 'httpproxy@key'
 		);
 	}
 

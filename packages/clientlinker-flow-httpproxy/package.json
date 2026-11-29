@@ -18,7 +18,7 @@
   "author": "Bacra Woo<bacra.woo@gmail.com>",
   "license": "MIT",
   "dependencies": {
-    "aesid": "^3.3.1",
+    "aesid": "^5.2.2",
     "ajv": "^8.5.0",
     "debug": "^4.3.1",
     "depd": "^2.0.0",
@@ -28,6 +28,11 @@
     "request": "^2.88.2"
   },
   "devDependencies": {
+    "@types/debug": "^4.1.13",
+    "@types/lodash": "^4.17.28",
+    "@types/lru-cache": "^5.1.1",
+    "@types/node": "^20.19.43",
+    "@types/request": "^2.48.13",
     "clientlinker": "^13.1.4",
     "clientlinker-flow-confighandler": "^4.1.8",
     "clientlinker-flow-confighandler-test": "^3.1.3",

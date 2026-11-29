@@ -23,6 +23,8 @@
     "p-map": "^4.0.0"
   },
   "devDependencies": {
+    "@types/debug": "^4.1.13",
+    "@types/node": "^20.19.43",
     "clientlinker": "^13.1.4",
     "cross-env": "^7.0.3",
     "expect.js": "^0.3.1",
