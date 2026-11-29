@@ -2,8 +2,12 @@
   "name": "clientlinker-flow-confighandler",
   "version": "4.1.8",
   "description": "Confighandler flow for clientlinker",
-  "main": "flow/index.js",
+  "main": "dist/flow/index.js",
+  "types": "dist/flow/index.d.ts",
   "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "pretest": "npm run build",
     "test": "cross-env DEBUG=clientlinker-flow-confighandler* mocha test/test_*"
   },
   "keywords": [

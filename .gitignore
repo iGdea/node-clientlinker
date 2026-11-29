@@ -11,3 +11,4 @@ packages/**/package-lock.json
 .history
 
 stdout_log_file_*
+packages/*/dist

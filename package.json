@@ -7,13 +7,23 @@
     "ls": "lerna ls",
     "pub": "lerna version",
     "pub2": "lerna publish from-package -y",
+    "build": "lerna run build",
     "test": "lerna run test --",
     "test-cov": "nyc --reporter=lcov --reporter=text-summary lerna run test"
   },
   "devDependencies": {
+    "@types/debug": "^4.1.13",
+    "@types/depd": "^1.1.38",
+    "@types/ini": "^1.3.34",
+    "@types/lodash": "^4.17.28",
+    "@types/lru-cache": "^5.1.1",
+    "@types/mysql": "^2.15.28",
+    "@types/node": "^20.19.43",
+    "@types/request": "^2.48.13",
+    "eslint": "^7.27.0",
+    "eslint-config-brcjs": "^1.2.0",
     "lerna": "^4.0.0",
     "nyc": "^15.1.0",
-    "eslint": "^7.27.0",
-    "eslint-config-brcjs": "^1.2.0"
+    "typescript": "^5.5.3"
   }
 }

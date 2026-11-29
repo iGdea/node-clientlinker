@@ -2,8 +2,12 @@
   "name": "clientlinker-flow-httpproxy",
   "version": "7.4.0",
   "description": "Httpproxy flow for clientlinker",
-  "main": "index.js",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "pretest": "npm run build",
     "test": "cross-env DEBUG=clientlinker-flow-httpproxy* mocha test/test_*"
   },
   "keywords": [

@@ -1,5 +1,5 @@
 const expect = require('expect.js');
-const json = require('../lib/json');
+const json = require('../dist/lib/json');
 
 describe('#json', function() {
 	it('#stringify', function() {

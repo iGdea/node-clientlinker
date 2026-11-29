@@ -2,8 +2,12 @@
   "name": "clientlinker",
   "version": "13.1.4",
   "description": "Linker all clients whether rpc, addon, http request, mock data, local file ...",
-  "main": "index.js",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "pretest": "npm run build",
     "test": "cross-env DEBUG=clientlinker* mocha test/test_*"
   },
   "keywords": [

@@ -1,6 +1,6 @@
 const expect = require('expect.js');
 const clientlinker = require('clientlinker');
-const logger = require('../flow/logger');
+const logger = require('../dist/flow/logger');
 const loggerFlow = require('../');
 const confighanlderFlow = require('clientlinker-flow-confighandler');
 

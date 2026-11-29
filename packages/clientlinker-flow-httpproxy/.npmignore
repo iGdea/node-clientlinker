@@ -9,3 +9,5 @@ test
 coverage
 benchmark
 docs
+src
+tsconfig.json

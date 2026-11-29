@@ -1,6 +1,6 @@
 const expect = require('expect.js');
 const request = require('request');
-const httpproxy = require('../flow/httpproxy');
+const httpproxy = require('../dist/flow/httpproxy');
 const utilsTestHttpproxy = require('./utils_test');
 const confighandlerTest = require('clientlinker-flow-confighandler-test');
 
