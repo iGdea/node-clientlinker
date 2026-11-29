@@ -1,6 +1,6 @@
 {
   "name": "clientlinker-flow-confighandler-test",
-  "version": "3.1.3",
+  "version": "4.0.0",
   "description": "Test for clientlinker confighandler",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

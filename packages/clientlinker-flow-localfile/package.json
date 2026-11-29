@@ -1,6 +1,6 @@
 {
   "name": "clientlinker-flow-localfile",
-  "version": "4.1.8",
+  "version": "5.0.0",
   "description": "Localfile flow for clientlinker",
   "main": "dist/flow/index.js",
   "types": "dist/flow/index.d.ts",
@@ -25,7 +25,7 @@
   "devDependencies": {
     "@types/debug": "^4.1.13",
     "@types/node": "^20.19.43",
-    "clientlinker": "^13.1.4",
+    "clientlinker": "^14.0.0",
     "cross-env": "^7.0.3"
   },
   "repository": {
