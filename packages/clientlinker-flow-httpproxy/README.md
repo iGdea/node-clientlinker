@@ -25,7 +25,7 @@ npm i clientlinker-flow-httpproxy --save
 # Usage
 
 ```javascript
-var clientlinker = require('clientlinker');
+var { clientlinker } = require('clientlinker');
 var linker = clientlinker({
   flows: ['confighandler', 'httpproxy'],
   defaults: {
@@ -48,8 +48,8 @@ var linker = clientlinker({
   }
 });
 
-linker.flow('confighandler', require('clientlinker-flow-confighandler'));
-linker.flow('httpproxy', require('clientlinker-flow-httpproxy'));
+linker.flow('confighandler', require('clientlinker-flow-confighandler').confighandlerFlow);
+linker.flow('httpproxy', require('clientlinker-flow-httpproxy').httpproxyFlow);
 
 // use
 linker.run('client.clientHanlder', null, {id: 13})

@@ -1,8 +1,8 @@
-import * as hdr from 'hdr-histogram-js';
-import linker = require('../lib/linker');
+import { build } from 'hdr-histogram-js';
+import { linker } from '../lib/linker';
 
 (async () => {
-	const h = hdr.build();
+	const h = build();
 	let lastTime = process.hrtime.bigint();
 
 	for (let i = 1000; i--;) {

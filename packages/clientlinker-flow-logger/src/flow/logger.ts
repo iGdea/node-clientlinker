@@ -5,7 +5,7 @@ const debug = createDebug('clientlinker-flow-logger');
 
 type LoggerHandler = (runtime: ClientRuntime, err: unknown, data: unknown) => void;
 
-function logger(runtime: ClientRuntime, callback: FlowRuntime): Promise<unknown> {
+export function logger(runtime: ClientRuntime, callback: FlowRuntime): Promise<unknown> {
 	const client = runtime.client;
 	const options = client.options;
 
@@ -22,7 +22,7 @@ function logger(runtime: ClientRuntime, callback: FlowRuntime): Promise<unknown>
 	return promise;
 }
 
-function loggerHandler(runtime: ClientRuntime, err: unknown, data: unknown): void {
+export function loggerHandler(runtime: ClientRuntime, err: unknown, data: unknown): void {
 	if (err) {
 		debug(
 			'client action err <%s> retry:%d query:%o, body:%o, err:%o, data:%o, options:%o',
@@ -46,5 +46,3 @@ function loggerHandler(runtime: ClientRuntime, err: unknown, data: unknown): voi
 		);
 	}
 }
-
-export = Object.assign(logger, { loggerHandler });

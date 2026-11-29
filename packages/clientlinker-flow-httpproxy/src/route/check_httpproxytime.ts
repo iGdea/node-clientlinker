@@ -8,12 +8,12 @@
 
 import createDebug from 'debug';
 import LRUCache from 'lru-cache';
-import * as utils from '../lib/utils';
+import { formatLogTime } from '../lib/utils';
 import type { CheckOptions } from './types';
 
 const debug = createDebug('clientlinker-flow-httpproxy:route');
 
-function checkHttpproxyTime(checkOptions: CheckOptions): boolean | undefined {
+export function checkHttpproxyTime(checkOptions: CheckOptions): boolean | undefined {
 	const clientRequestTime = checkOptions.headers['xh-httpproxy-contenttime'];
 	if (!clientRequestTime) {
 		debug(
@@ -34,8 +34,8 @@ function checkHttpproxyTime(checkOptions: CheckOptions): boolean | undefined {
 			checkOptions.action,
 			remain,
 			httpproxyKeyRemain,
-			utils.formatLogTime(checkOptions.serverRouterTime),
-			utils.formatLogTime(new Date(+clientRequestTime))
+			formatLogTime(checkOptions.serverRouterTime),
+			formatLogTime(new Date(+clientRequestTime))
 		);
 		return false;
 	}
@@ -71,5 +71,3 @@ function checkHttpproxyTime(checkOptions: CheckOptions): boolean | undefined {
 
 	return true;
 }
-
-export = checkHttpproxyTime;

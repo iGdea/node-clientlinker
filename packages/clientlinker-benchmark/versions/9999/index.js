@@ -1,1 +1,1 @@
-global.clientlinker = require('clientlinker');
+global.clientlinker = require('clientlinker').clientlinker;

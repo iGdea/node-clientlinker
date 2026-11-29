@@ -1,9 +1,7 @@
 import type { Client } from 'clientlinker';
-import pkghandler = require('./pkghandler');
+import { initClient } from './pkghandler';
 
-function methods(client: Client): string[] | undefined {
-	const mod = pkghandler.initClient(client);
+export function methods(client: Client): string[] | undefined {
+	const mod = initClient(client);
 	if (mod) return Object.keys(mod);
 }
-
-export = methods;

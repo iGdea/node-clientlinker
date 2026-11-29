@@ -1,16 +1,17 @@
-import confighandlerTest = require('clientlinker-flow-confighandler-test');
+// 非 jest 环境，只能单独引入 flows
+import { confighandlerFlow } from 'clientlinker-flow-confighandler-test/dist/flows/confighandler';
 
 declare global {
 	// 由 versions/<version>/index.js 通过 --require 注入不同版本的 clientlinker
 	// eslint-disable-next-line no-var
-	var clientlinker: typeof import('clientlinker');
+	var clientlinker: typeof import('clientlinker').clientlinker;
 }
 
 function methodHandler(): Promise<void> {
 	return Promise.resolve();
 }
 
-const linker = clientlinker({
+export const linker = clientlinker({
 	customFlows: {
 		next(runtime, callback) {
 			return callback.next();
@@ -32,6 +33,4 @@ const linker = clientlinker({
 	}
 });
 
-linker.flow('confighandler', confighandlerTest.flows.confighandler);
-
-export = linker;
+linker.flow('confighandler', confighandlerFlow);

@@ -1,9 +1,9 @@
 import type { Linker } from 'clientlinker';
-import httpAction = require('./http_action');
-import reqUniqKey = require('./req_uniq_key');
+import { httpAction } from './http_action';
+import { reqUniqKey } from './req_uniq_key';
 import type { ExpressResponse, KoaContext, Next, RouteOutput, RouteRequest } from './types';
 
-function HttpProxyRoute(linker: Linker) {
+export function httpproxyRoute(linker: Linker) {
 	return function HttpProxyRouteHandle(req: any, res: any, next?: Next): Promise<any> {
 		const serverRouterTime = new Date();
 		res.set('XH-Httpproxy-RequestTime', +serverRouterTime);
@@ -14,7 +14,7 @@ function HttpProxyRoute(linker: Linker) {
 	};
 }
 
-function routeKoa(linker: Linker, serverRouterTime: Date, ctx: KoaContext, next: Next): Promise<any> {
+export function routeKoa(linker: Linker, serverRouterTime: Date, ctx: KoaContext, next: Next): Promise<any> {
 	if (!linker) return next();
 
 	return cgihandler(linker, serverRouterTime, ctx.req).then(function(output) {
@@ -26,7 +26,7 @@ function routeKoa(linker: Linker, serverRouterTime: Date, ctx: KoaContext, next:
 	});
 }
 
-function routeExpress(
+export function routeExpress(
 	linker: Linker,
 	serverRouterTime: Date,
 	req: RouteRequest,
@@ -49,8 +49,3 @@ function cgihandler(linker: Linker, serverRouterTime: Date, req: RouteRequest): 
 		return httpAction(linker, serverRouterTime, req);
 	}
 }
-
-export = Object.assign(HttpProxyRoute, {
-	express: routeExpress,
-	koa: routeKoa
-});

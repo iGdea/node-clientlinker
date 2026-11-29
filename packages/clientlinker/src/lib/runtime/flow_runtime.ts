@@ -1,5 +1,5 @@
 import createDebug from 'debug';
-import * as utils from '../utils';
+import { newNotFoundError } from '../utils';
 import type { Flow } from '../flow';
 import type { FlowsRuntime } from './flows_runtime';
 import type { ClientRuntime } from './client_runtime';
@@ -33,7 +33,7 @@ export class FlowRuntime {
 			} else {
 				const runtime = this.runtime;
 				debug('flow out: %s', runtime.action);
-				return Promise.reject(utils.newNotFoundError('CLIENT FLOW OUT', runtime));
+				return Promise.reject(newNotFoundError('CLIENT FLOW OUT', runtime));
 			}
 		} else {
 			debug('next handler run twice');

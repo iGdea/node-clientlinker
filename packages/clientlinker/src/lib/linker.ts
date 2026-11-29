@@ -1,9 +1,9 @@
-import _ from 'lodash';
+import { each, map } from 'lodash';
 import createDebug from 'debug';
 import { Client, ClientOptions } from './client';
 import { Flow, FlowRunHandler, FlowMethodsHandler } from './flow';
 import { ClientRuntime } from './runtime/client_runtime';
-import * as utils from './utils';
+import { newNotFoundError, parseAction } from './utils';
 
 const debug = createDebug('clientlinker:linker');
 const pkg: { version: string } = require('../../package.json');
@@ -135,7 +135,7 @@ export class Linker {
 	): Promise<any> {
 		const runtime = this._runtime(action, query, body, options, env);
 		if (!runtime.client) {
-			return Promise.reject(utils.newNotFoundError('NO CLIENT', runtime));
+			return Promise.reject(newNotFoundError('NO CLIENT', runtime));
 		}
 
 		// 通过这种手段，同步情况下，暴露runtime
@@ -151,7 +151,7 @@ export class Linker {
 		// 直接使用Promise包裹，比async性能好
 		return runtime.client
 			? Promise.resolve(runtime)
-			: Promise.reject(utils.newNotFoundError('NO CLIENT', runtime));
+			: Promise.reject(newNotFoundError('NO CLIENT', runtime));
 	}
 
 	_runtime(
@@ -178,7 +178,7 @@ export class Linker {
 	}
 
 	_parseAction(action: string): { client: Client | undefined; method: string } {
-		const info = utils.parseAction(action);
+		const info = parseAction(action);
 
 		return {
 			client: this._clients[info.clientName],
@@ -190,7 +190,7 @@ export class Linker {
 	async methods(): Promise<Record<string, ClientMethods>> {
 		const clients = this._clients;
 
-		const promises = _.map(clients, async (client): Promise<ClientMethods> => {
+		const promises = map(clients, async (client): Promise<ClientMethods> => {
 			const methodList = await client.methods();
 			return {
 				client: client,
@@ -201,12 +201,12 @@ export class Linker {
 		const list = await Promise.all(promises);
 
 		// 整理
-		const map: Record<string, ClientMethods> = {};
+		const result: Record<string, ClientMethods> = {};
 		list.forEach(item => {
-			map[item.client.name] = item;
+			result[item.client.name] = item;
 		});
 
-		return map;
+		return result;
 	}
 
 	async clients(): Promise<Record<string, Client>> {
@@ -222,7 +222,7 @@ export class Linker {
 			const client = clients[clientName];
 			if (client) client.cache = {};
 		} else {
-			_.each(clients, item => {
+			each(clients, item => {
 				item.cache = {};
 			});
 		}

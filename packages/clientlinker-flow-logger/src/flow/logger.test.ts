@@ -1,10 +1,10 @@
 import { describe, it, expect } from '@jest/globals';
-import clientlinker = require('clientlinker');
-import confighandlerFlow = require('clientlinker-flow-confighandler');
-import logger = require('./logger');
-import loggerFlow = require('./index');
+import { clientlinker } from 'clientlinker';
+import { confighandlerFlow } from 'clientlinker-flow-confighandler';
+import { loggerHandler } from './logger';
+import { loggerFlow } from './index';
 
-type LoggerHandler = typeof logger.loggerHandler;
+type LoggerHandler = typeof loggerHandler;
 type LoggerType = 'run' | 'error';
 
 describe('#logger', () => {
@@ -40,7 +40,7 @@ describe('#logger', () => {
 		const errorDeffer = PromiseDeffer();
 		const linker = simpleLinker(type => (...args) => {
 			try {
-				logger.loggerHandler(...args);
+				loggerHandler(...args);
 				if (type == 'error') errorDeffer.resolve();
 				else runDeffer.resolve();
 			} catch (err) {

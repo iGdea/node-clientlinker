@@ -25,7 +25,7 @@ npm i clientlinker-flow-debugger --save
 # Usage
 
 ```javascript
-var clientlinker = require('clientlinker');
+var { clientlinker } = require('clientlinker');
 var linker = clientlinker({
   flows: ['debugger', 'confighandler'],
   clients: {
@@ -41,8 +41,8 @@ var linker = clientlinker({
   }
 });
 
-linker.flow('debugger', require('clientlinker-flow-debugger'));
-linker.flow('confighandler', require('clientlinker-flow-confighandler'));
+linker.flow('debugger', require('clientlinker-flow-debugger').debuggerFlow);
+linker.flow('confighandler', require('clientlinker-flow-confighandler').confighandlerFlow);
 
 // use
 linker.run('client.clientHanlder', null, {id: 13})

@@ -24,7 +24,7 @@ npm i clientlinker-flow-mysql --save
 # Usage
 
 ```javascript
-var clientlinker = require('clientlinker');
+var { clientlinker } = require('clientlinker');
 var linker = clientlinker({
   flows: ['mysql'],
   clients: {
@@ -46,7 +46,7 @@ var linker = clientlinker({
   }
 });
 
-linker.loadFlow('mysql', 'clientlinker-flow-mysql', module);
+linker.flow('mysql', require('clientlinker-flow-mysql').mysqlFlow);
 
 
 // use

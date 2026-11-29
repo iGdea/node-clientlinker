@@ -7,7 +7,7 @@ import type { AesObj, RouteOutput } from './types';
 
 const rawBody = promisify(getRawBody) as (req: IncomingMessage) => Promise<Buffer>;
 
-function reqUniqKey(linker: Linker, req: IncomingMessage): Promise<RouteOutput> {
+export function reqUniqKey(linker: Linker, req: IncomingMessage): Promise<RouteOutput> {
 	return rawBody(req)
 		.then(function(buf) {
 			const data = JSON.parse(buf.toString());
@@ -32,7 +32,7 @@ function reqUniqKey(linker: Linker, req: IncomingMessage): Promise<RouteOutput> 
 		});
 }
 
-function getAesObj(client: Client): AesObj {
+export function getAesObj(client: Client): AesObj {
 	let aesObj: AesObj = client.cache.httpproxyAesObj;
 
 	if (!aesObj) {
@@ -43,5 +43,3 @@ function getAesObj(client: Client): AesObj {
 
 	return aesObj;
 }
-
-export = Object.assign(reqUniqKey, { getAesObj });

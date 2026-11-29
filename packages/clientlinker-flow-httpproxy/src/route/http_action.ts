@@ -3,20 +3,20 @@ import { promisify } from 'util';
 import getRawBody from 'raw-body';
 import type { IncomingMessage } from 'http';
 import type { Linker } from 'clientlinker';
-import * as json from '../lib/json';
-import * as utils from '../lib/utils';
-import checkHttpproxyTime = require('./check_httpproxytime');
-import checkHttpproxyKey = require('./check_httpproxykey');
-import checkHttpproxyUniqKey = require('./check_httpproxyuniqkey');
+import { CONST_KEY, jsonParse, jsonStringify } from '../lib/json';
+import { formatLogTime } from '../lib/utils';
+import { checkHttpproxyTime } from './check_httpproxytime';
+import { checkHttpproxyKey } from './check_httpproxykey';
+import { checkHttpproxyUniqKey } from './check_httpproxyuniqkey';
 import type { CheckOptions, RouteOutput, RouteRequest } from './types';
 
 const debug = createDebug('clientlinker-flow-httpproxy:route');
 const rawBody = promisify(getRawBody) as (req: IncomingMessage) => Promise<Buffer>;
 
-function httpAction(linker: Linker, serverRouterTime: Date, req: RouteRequest): Promise<RouteOutput> {
+export function httpAction(linker: Linker, serverRouterTime: Date, req: RouteRequest): Promise<RouteOutput> {
 	const client_msg: string[] = [];
 
-	const logmsg = 'route catch:' + utils.formatLogTime(serverRouterTime);
+	const logmsg = 'route catch:' + formatLogTime(serverRouterTime);
 	debug(logmsg);
 	client_msg.push(logmsg);
 
@@ -25,7 +25,7 @@ function httpAction(linker: Linker, serverRouterTime: Date, req: RouteRequest): 
 			const originalRaw = buf.toString();
 			const originalBody = JSON.parse(originalRaw);
 			const action = originalBody.action;
-			const body = json.parse(originalBody.data, originalBody.CONST_KEY);
+			const body = jsonParse(originalBody.data, originalBody.CONST_KEY);
 
 			return runAction(
 				linker,
@@ -47,7 +47,7 @@ function httpAction(linker: Linker, serverRouterTime: Date, req: RouteRequest): 
 					const endTime = new Date();
 					const logmsg =
 						'clientlinker run end:' +
-						utils.formatLogTime(endTime) +
+						formatLogTime(endTime) +
 						' ' +
 						(+endTime - +serverRouterTime) +
 						'ms';
@@ -62,7 +62,7 @@ function httpAction(linker: Linker, serverRouterTime: Date, req: RouteRequest): 
 			const logmsg =
 				'clientlinker run err:' +
 				' ' +
-				utils.formatLogTime(endTime) +
+				formatLogTime(endTime) +
 				' ' +
 				(+endTime - +serverRouterTime) +
 				'ms' +
@@ -81,8 +81,8 @@ function httpAction(linker: Linker, serverRouterTime: Date, req: RouteRequest): 
 
 			if (client_msg.length) data.httpproxy_msg = client_msg;
 
-			data = json.stringify(data);
-			data.CONST_KEY = json.CONST_KEY;
+			data = jsonStringify(data);
+			data.CONST_KEY = CONST_KEY;
 			output.data = data;
 
 			return output;
@@ -165,5 +165,3 @@ function runAction(
 				});
 		});
 }
-
-export = httpAction;

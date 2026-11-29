@@ -1,45 +1,46 @@
-import request from 'request';
+import { post } from 'request';
+import type { Options, Response } from 'request';
 import { describe, it, expect } from '@jest/globals';
 import type { ClientRuntime } from 'clientlinker';
-import httpproxy = require('./httpproxy');
+import { appendRequestTimeHeader, appendUrl, getRequestBody, getRequestParams } from './httpproxy';
 import { initLinker, initTestSvrLinker } from '../test_utils';
 import type { RequestParams } from './types';
-import confighandlerTest = require('clientlinker-flow-confighandler-test');
+import { runClientHandler } from 'clientlinker-flow-confighandler-test';
 
 interface PostResult {
 	err: unknown;
-	response: request.Response;
+	response: Response;
 	body: string;
 }
 
 function postDataResolve(opts: RequestParams): Promise<PostResult> {
 	return new Promise(resolve => {
-		request.post(opts as request.Options, (err, response, body) => {
+		post(opts as Options, (err, response, body) => {
 			resolve({ err, response, body });
 		});
 	});
 }
 
 function buildRequestParams(runtime: ClientRuntime): RequestParams {
-	const body = httpproxy.getRequestBody_(runtime);
-	const opts = httpproxy.getRequestParams_(runtime, body);
-	httpproxy.appendRequestTimeHeader_(runtime, opts);
+	const body = getRequestBody(runtime);
+	const opts = getRequestParams(runtime, body);
+	appendRequestTimeHeader(runtime, opts);
 	return opts;
 }
 
 describe('#httpproxy', () => {
 	describe('#utils', () => {
 		it('#appendUrl', () => {
-			expect(httpproxy.appendUrl_('http://127.0.0.1/', 'a=1')).toBe(
+			expect(appendUrl('http://127.0.0.1/', 'a=1')).toBe(
 				'http://127.0.0.1/?a=1'
 			);
-			expect(httpproxy.appendUrl_('http://127.0.0.1/?', 'a=1')).toBe(
+			expect(appendUrl('http://127.0.0.1/?', 'a=1')).toBe(
 				'http://127.0.0.1/?a=1'
 			);
-			expect(httpproxy.appendUrl_('http://127.0.0.1/?b=1', 'a=1')).toBe(
+			expect(appendUrl('http://127.0.0.1/?b=1', 'a=1')).toBe(
 				'http://127.0.0.1/?b=1&a=1'
 			);
-			expect(httpproxy.appendUrl_('http://127.0.0.1/?b=1&', 'a=1')).toBe(
+			expect(appendUrl('http://127.0.0.1/?b=1&', 'a=1')).toBe(
 				'http://127.0.0.1/?b=1&a=1'
 			);
 		});
@@ -124,7 +125,7 @@ describe('#httpproxy', () => {
 			});
 
 			describe('#run client', () => {
-				confighandlerTest.run(
+				runClientHandler(
 					initLinker({
 						defaults: {
 							httpproxyKey
@@ -260,7 +261,7 @@ describe('#httpproxy', () => {
 					});
 
 					describe('#run new client', () => {
-						confighandlerTest.run(initLinker({}));
+						runClientHandler(initLinker({}));
 					});
 
 					itClientKey(1);

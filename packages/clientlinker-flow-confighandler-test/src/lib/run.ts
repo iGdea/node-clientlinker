@@ -43,7 +43,7 @@ async function testClentNotExists(linker: LinkerLike): Promise<void> {
 	});
 }
 
-const tests: TestHandler[] = [
+export const tests: TestHandler[] = [
 	testRunParam,
 	testReturnPromiseData,
 	testReturnPromiseError,
@@ -51,7 +51,7 @@ const tests: TestHandler[] = [
 	testClentNotExists
 ];
 
-function runClientHandler(linker: LinkerLike, clientName = 'client_its'): void {
+export function runClientHandler(linker: LinkerLike, clientName = 'client_its'): void {
 	debug('client name:%s', clientName);
 
 	tests.forEach(handler => {
@@ -59,5 +59,3 @@ function runClientHandler(linker: LinkerLike, clientName = 'client_its'): void {
 		it('#' + handler.name, () => handler(linker, clientName));
 	});
 }
-
-export = Object.assign(runClientHandler, { tests });

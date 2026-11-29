@@ -1,21 +1,21 @@
 import { describe, it, expect } from '@jest/globals';
-import clientlinker = require('clientlinker');
-import confighandlerFlow = require('./index');
-import confighandlerTest = require('clientlinker-flow-confighandler-test');
+import { clientlinker } from 'clientlinker';
+import { confighandlerFlow } from './index';
+import { methods, runClientHandler } from 'clientlinker-flow-confighandler-test';
 
 describe('#confighandler', () => {
 	const linker = clientlinker({
 		flows: ['confighandler'],
 		clients: {
 			client: {
-				confighandler: confighandlerTest.methods
+				confighandler: methods
 			}
 		}
 	});
 
 	linker.flow('confighandler', confighandlerFlow);
 
-	confighandlerTest.run(linker, 'client');
+	runClientHandler(linker, 'client');
 
 	it('#methods', async () => {
 		const map = await linker.methods();

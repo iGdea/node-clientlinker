@@ -1,8 +1,8 @@
 import type { Flow } from 'clientlinker';
-import pkghandler = require('./pkghandler');
-import methods = require('./methods');
+import { pkghandler } from './pkghandler';
+import { methods } from './methods';
 
-export = function(flow: Flow): void {
+export function pkghandlerFlow(flow: Flow): void {
 	flow.run = pkghandler;
 	flow.methods = methods;
-};
+}

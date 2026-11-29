@@ -5,7 +5,7 @@ import type { Client } from 'clientlinker';
 
 const debug = createDebug('clientlinker-flow-localfile:methods');
 
-function methods(client: Client): Promise<string[] | undefined> | undefined {
+export function methods(client: Client): Promise<string[] | undefined> | undefined {
 	const pathdir: string = client.options.localfile;
 	if (!pathdir) return;
 
@@ -44,5 +44,3 @@ function methods(client: Client): Promise<string[] | undefined> | undefined {
 		}
 	);
 }
-
-export = methods;

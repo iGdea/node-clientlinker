@@ -24,17 +24,17 @@ npm i clientlinker-flow-pkghandler --save
 # Usage
 
 ```javascript
-var clientlinker = require('clientlinker');
+var { clientlinker } = require('clientlinker');
 var linker = clientlinker({
   flows: ['pkghandler'],
   clients: {
     client: {
-      pkghandler: 'clientlinker-flow-confighandler-test/lib/methods'
+      pkghandler: 'clientlinker-flow-confighandler-test/dist/lib/methods'
     }
   }
 });
 
-linker.flow('pkghandler', require('clientlinker-flow-pkghandler'));
+linker.flow('pkghandler', require('clientlinker-flow-pkghandler').pkghandlerFlow);
 
 // use
 linker.run('client.method', null, {id: 13})

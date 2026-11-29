@@ -3,12 +3,12 @@
  */
 
 import createDebug from 'debug';
-import * as signature from '../lib/signature';
+import { get_sha_content, md5, sha_content } from '../lib/signature';
 import type { CheckOptions } from './types';
 
 const debug = createDebug('clientlinker-flow-httpproxy:route');
 
-function checkHttpproxyKey(checkOptions: CheckOptions): boolean | undefined {
+export function checkHttpproxyKey(checkOptions: CheckOptions): boolean | undefined {
 	const httpproxyKey = checkOptions.client.options.httpproxyKey;
 	// version2特性：
 	// 所有请求都会带上来
@@ -39,17 +39,17 @@ function checkHttpproxyKey(checkOptions: CheckOptions): boolean | undefined {
 	// 	return;
 	// }
 
-	const hashContent = signature.get_sha_content(checkOptions.originalRaw);
+	const hashContent = get_sha_content(checkOptions.originalRaw);
 	let random = checkOptions.headers['xh-httpproxy-contenttime'];
 	if (keyVersion == 2) random += checkOptions.query.random;
-	const targetKey = signature.sha_content(hashContent, random, httpproxyKey);
+	const targetKey = sha_content(hashContent, random, httpproxyKey);
 
 	if (targetKey != requestKey) {
 		debug(
 			'[%s] not match, time:%s cntMd5:%s %s retKey:%s %s',
 			checkOptions.action,
 			random,
-			signature.md5(hashContent),
+			md5(hashContent),
 			checkOptions.headers['xh-httpproxy-debugmd5'],
 			targetKey,
 			requestKey
@@ -59,5 +59,3 @@ function checkHttpproxyKey(checkOptions: CheckOptions): boolean | undefined {
 
 	return true;
 }
-
-export = checkHttpproxyKey;

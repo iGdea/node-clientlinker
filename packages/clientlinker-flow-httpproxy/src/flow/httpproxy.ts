@@ -1,14 +1,15 @@
-import _ from 'lodash';
+import { extend } from 'lodash';
 import createDebug from 'debug';
-import request from 'request';
+import { post } from 'request';
+import type { Options, Response } from 'request';
 import type { ClientRuntime, FlowRuntime } from 'clientlinker';
-import * as signature from '../lib/signature';
-import * as json from '../lib/json';
+import { get_sha_content, md5, sha_content } from '../lib/signature';
+import { CONST_KEY, jsonParse, jsonStringify } from '../lib/json';
 import type { RequestBody, RequestParams } from './types';
 
 const debug = createDebug('clientlinker-flow-httpproxy');
 
-async function httpproxy(runtime: ClientRuntime, callback: FlowRuntime): Promise<unknown> {
+export async function httpproxy(runtime: ClientRuntime, callback: FlowRuntime): Promise<unknown> {
 	const requestBody = getRequestBody(runtime);
 	if (!requestBody) return callback.next();
 
@@ -48,7 +49,7 @@ async function httpproxy(runtime: ClientRuntime, callback: FlowRuntime): Promise
 
 	try {
 		data = JSON.parse(body);
-		data = json.parse(data, data.CONST_KEY) || {};
+		data = jsonParse(data, data.CONST_KEY) || {};
 	} catch (err) {
 		debug('request parse json err:%o params:%o body:%s', err, params, body);
 		runtime.debug && runtime.debug('httpproxyResponseError', err);
@@ -75,7 +76,7 @@ async function httpproxy(runtime: ClientRuntime, callback: FlowRuntime): Promise
 	else return data.data;
 }
 
-function getRequestBody(runtime: ClientRuntime): RequestBody | false {
+export function getRequestBody(runtime: ClientRuntime): RequestBody | false {
 	const client = runtime.client;
 	const options = client.options;
 
@@ -115,7 +116,7 @@ function getRequestBody(runtime: ClientRuntime): RequestBody | false {
 	return body;
 }
 
-function appendUrl(url: string, query: string): string {
+export function appendUrl(url: string, query: string): string {
 	const lastChar = url.charAt(url.length - 1);
 	const splitChar =
 		lastChar == '?' || lastChar == '&'
@@ -127,7 +128,7 @@ function appendUrl(url: string, query: string): string {
 	return url + splitChar + query;
 }
 
-function getRequestParams(runtime: ClientRuntime, body: unknown, cginame?: string): RequestParams {
+export function getRequestParams(runtime: ClientRuntime, body: unknown, cginame?: string): RequestParams {
 	if (!cginame) cginame = 'http_action';
 
 	const client = runtime.client;
@@ -146,7 +147,7 @@ function getRequestParams(runtime: ClientRuntime, body: unknown, cginame?: strin
 		proxy = false;
 	}
 
-	const headers = _.extend(
+	const headers = extend(
 		{},
 		options.httpproxyHeaders,
 		runOptions.httpproxyHeaders
@@ -156,8 +157,8 @@ function getRequestParams(runtime: ClientRuntime, body: unknown, cginame?: strin
 
 	const postBody = {
 		action: runtime.action,
-		data: json.stringify(body),
-		CONST_KEY: json.CONST_KEY
+		data: jsonStringify(body),
+		CONST_KEY: CONST_KEY
 	};
 
 	const bodystr = JSON.stringify(postBody, null, '\t').replace(/\n/g, '\r\n');
@@ -180,25 +181,25 @@ function getRequestParams(runtime: ClientRuntime, body: unknown, cginame?: strin
 	};
 }
 
-function appendRequestTimeHeader(runtime: ClientRuntime, params: RequestParams): RequestParams {
+export function appendRequestTimeHeader(runtime: ClientRuntime, params: RequestParams): RequestParams {
 	const options = runtime.client.options;
 	const headers = params.headers || (params.headers = {});
 	// 增加对内容的签名
 	// 内容可能会超级大，所以分批计算签名
 	// 并且requestStartTime要尽量精确
-	const hashContent = signature.get_sha_content(params.body);
-	headers['XH-Httpproxy-DebugMd5'] = signature.md5(hashContent);
+	const hashContent = get_sha_content(params.body);
+	headers['XH-Httpproxy-DebugMd5'] = md5(hashContent);
 
 	const requestStartTime = Date.now();
 	// @todo key1 保留2个大版本
 	if (options.httpproxyKey) {
-		headers['XH-Httpproxy-Key'] = signature.sha_content(
+		headers['XH-Httpproxy-Key'] = sha_content(
 			hashContent,
 			requestStartTime,
 			options.httpproxyKey
 		);
 	}
-	headers['XH-Httpproxy-Key2'] = signature.sha_content(
+	headers['XH-Httpproxy-Key2'] = sha_content(
 		hashContent,
 		'' + requestStartTime + params.random,
 		options.httpproxyKey
@@ -208,18 +209,11 @@ function appendRequestTimeHeader(runtime: ClientRuntime, params: RequestParams):
 	return params;
 }
 
-function requestPromise(params: RequestParams): Promise<{ response: request.Response; body: string }> {
+function requestPromise(params: RequestParams): Promise<{ response: Response; body: string }> {
 	return new Promise((resolve, reject) => {
-		request.post(params as request.Options, (err, response, body) => {
+		post(params as Options, (err, response, body) => {
 			if (err) reject(err);
 			else resolve({ response: response, body: body });
 		});
 	});
 }
-
-export = Object.assign(httpproxy, {
-	getRequestBody_: getRequestBody,
-	appendUrl_: appendUrl,
-	getRequestParams_: getRequestParams,
-	appendRequestTimeHeader_: appendRequestTimeHeader
-});

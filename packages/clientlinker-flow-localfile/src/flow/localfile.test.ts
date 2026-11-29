@@ -1,9 +1,9 @@
-import path from 'path';
+import { join } from 'path';
 import { describe, it, expect } from '@jest/globals';
-import clientlinker = require('clientlinker');
-import localfileFlow = require('./index');
+import { clientlinker } from 'clientlinker';
+import { localfileFlow } from './index';
 
-const FIXTURES_DIR = path.join(__dirname, '__fixtures__/localfile');
+const FIXTURES_DIR = join(__dirname, '__fixtures__/localfile');
 
 describe('#localfile', () => {
 	it('#base', async () => {
@@ -14,10 +14,10 @@ describe('#localfile', () => {
 			},
 			clients: {
 				client: {
-					localfile: path.join(FIXTURES_DIR, 'client')
+					localfile: join(FIXTURES_DIR, 'client')
 				},
 				client2: {
-					localfile: path.join(FIXTURES_DIR, 'not_exsits')
+					localfile: join(FIXTURES_DIR, 'not_exsits')
 				}
 			}
 		});
@@ -47,10 +47,10 @@ describe('#localfile', () => {
 			flows: ['localfile'],
 			clients: {
 				client: {
-					localfile: path.join(FIXTURES_DIR, 'client')
+					localfile: join(FIXTURES_DIR, 'client')
 				},
 				client2: {
-					localfile: path.join(FIXTURES_DIR, 'not_exsits')
+					localfile: join(FIXTURES_DIR, 'not_exsits')
 				}
 			}
 		});

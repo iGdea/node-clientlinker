@@ -1,5 +1,5 @@
 import { describe, it, expect } from '@jest/globals';
-import * as json from './json';
+import { CONST_KEY, DateKey, jsonParse, jsonStringify } from './json';
 
 describe('#json', () => {
 	it('#stringify', () => {
@@ -16,8 +16,8 @@ describe('#json', () => {
 			}
 		};
 
-		const KEYS = new json.DateKey(json.CONST_KEY);
-		const newData = json.stringify(data);
+		const KEYS = new DateKey(CONST_KEY);
+		const newData = jsonStringify(data);
 		expect(newData.result).not.toBeInstanceOf(Error);
 		expect(newData.result.type).toBe(KEYS.ERROR);
 		expect(newData.result.data.message).toBe('err message');
@@ -67,7 +67,7 @@ describe('#json', () => {
 		};
 		const KEY = 1454824224156;
 
-		const newData = json.parse(data, KEY);
+		const newData = jsonParse(data, KEY);
 		expect(newData.data).toBeInstanceOf(Object);
 		expect(newData.result).toBeInstanceOf(Error);
 		expect(newData.result.message).toBe('err message');
@@ -90,7 +90,7 @@ describe('#json', () => {
 
 	it('#array like', () => {
 		const data = { length: 5 };
-		expect(json.stringify(data)).toEqual(data);
-		expect(json.parse(data, {} as any)).toEqual(data);
+		expect(jsonStringify(data)).toEqual(data);
+		expect(jsonParse(data, {} as any)).toEqual(data);
 	});
 });

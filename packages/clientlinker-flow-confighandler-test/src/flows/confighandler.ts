@@ -25,7 +25,7 @@ function confighandler(runtime: RuntimeLike, callback: CallbackLike): unknown {
 	}
 }
 
-export = function(flow: FlowLike): void {
+export function confighandlerFlow(flow: FlowLike): void {
 	flow.run = confighandler;
 	flow.methods = methods;
-};
+}

@@ -1,12 +1,12 @@
 import { describe, it, expect } from '@jest/globals';
 import { initLinker, initTestSvrLinker } from './test_utils';
-import confighandlerTest = require('clientlinker-flow-confighandler-test');
+import { runClientHandler } from 'clientlinker-flow-confighandler-test';
 
 describe('#base', () => {
 	initTestSvrLinker({});
 
 	describe('#run new client', () => {
-		confighandlerTest.run(initLinker({}));
+		runClientHandler(initLinker({}));
 	});
 
 	it('#no client', async () => {

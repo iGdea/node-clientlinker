@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import { each } from 'lodash';
 import { FlowsRuntime } from './flows_runtime';
 import type { Linker } from '../linker';
 import type { Client } from '../client';
@@ -108,7 +108,7 @@ export class ClientRuntime {
 
 	toJSON(): Record<string, any> {
 		const debugData: Record<string, ReturnType<DebugData['toJSON']>[]> = {};
-		_.each(this._debugData, (vals, key) => {
+		each(this._debugData, (vals, key) => {
 			debugData[key] = vals.map(item => {
 				return item.toJSON();
 			});

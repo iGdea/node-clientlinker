@@ -9,7 +9,7 @@ type PkgClient = Client & {
 	pkghandlerModuleLoaded?: boolean;
 };
 
-function pkghandler(runtime: ClientRuntime, callback: FlowRuntime): unknown {
+export function pkghandler(runtime: ClientRuntime, callback: FlowRuntime): unknown {
 	const client = runtime.client;
 	const mod = initClient(client);
 
@@ -24,7 +24,7 @@ function pkghandler(runtime: ClientRuntime, callback: FlowRuntime): unknown {
 	}
 }
 
-function initClient(client: PkgClient): PkgModule | undefined {
+export function initClient(client: PkgClient): PkgModule | undefined {
 	const options = client.options;
 	if (!options.pkghandler) return;
 
@@ -35,5 +35,3 @@ function initClient(client: PkgClient): PkgModule | undefined {
 
 	return client.pkghandlerModule;
 }
-
-export = Object.assign(pkghandler, { initClient });

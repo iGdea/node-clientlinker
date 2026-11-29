@@ -5,7 +5,7 @@ const debug = createDebug('clientlinker-flow-debugger');
 
 type DebuggerRuntime = ClientRuntime & { originalReturn?: unknown };
 
-function debuggerFlow(runtime: DebuggerRuntime, callback: FlowRuntime): Promise<unknown> {
+export function debuggerHandler(runtime: DebuggerRuntime, callback: FlowRuntime): Promise<unknown> {
 	const client = runtime.client;
 	const options = client.options;
 
@@ -32,5 +32,3 @@ function debuggerFlow(runtime: DebuggerRuntime, callback: FlowRuntime): Promise<
 			}
 		});
 }
-
-export = debuggerFlow;

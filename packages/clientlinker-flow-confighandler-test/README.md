@@ -29,15 +29,15 @@ npm i clientlinker-flow-confighandler-test jest @jest/globals --save-dev
 
 ```typescript
 import { describe } from '@jest/globals';
-import clientlinker = require('clientlinker');
-import confighandlerFlow = require('clientlinker-flow-confighandler');
-import confighandlerTest = require('clientlinker-flow-confighandler-test');
+import { clientlinker } from 'clientlinker';
+import { confighandlerFlow } from 'clientlinker-flow-confighandler';
+import { methods, runClientHandler } from 'clientlinker-flow-confighandler-test';
 
 const linker = clientlinker({
   flows: ['confighandler'],
   clients: {
     client: {
-      confighandler: confighandlerTest.methods
+      confighandler: methods
     }
   }
 });
@@ -45,11 +45,16 @@ const linker = clientlinker({
 linker.flow('confighandler', confighandlerFlow);
 
 describe('#test', () => {
-  confighandlerTest.run(linker, 'client');
+  runClientHandler(linker, 'client');
 });
 ```
 
-`run` / `methods` 依赖 `@jest/globals`，只能在 jest 中使用；`flows` 可在任意环境中使用。
+包入口依赖 `@jest/globals`，只能在 jest 中使用；非 jest 环境可单独引入 flows：
+
+```typescript
+import { confighandlerFlow } from 'clientlinker-flow-confighandler-test/dist/flows/confighandler';
+import { pkghandlerFlow } from 'clientlinker-flow-confighandler-test/dist/flows/pkghandler';
+```
 
 
 [npm-image]: https://img.shields.io/npm/v/clientlinker-flow-confighandler-test.svg

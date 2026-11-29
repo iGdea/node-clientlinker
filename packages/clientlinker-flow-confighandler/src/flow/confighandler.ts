@@ -3,7 +3,7 @@ import type { ClientRuntime, FlowRuntime } from 'clientlinker';
 
 const debug = createDebug('clientlinker-flow-confighandler');
 
-function confighandler(runtime: ClientRuntime, callback: FlowRuntime): unknown {
+export function confighandler(runtime: ClientRuntime, callback: FlowRuntime): unknown {
 	const client = runtime.client;
 	const options = client.options;
 	if (!options.confighandler) return callback.next();
@@ -17,5 +17,3 @@ function confighandler(runtime: ClientRuntime, callback: FlowRuntime): unknown {
 		return callback.next();
 	}
 }
-
-export = confighandler;

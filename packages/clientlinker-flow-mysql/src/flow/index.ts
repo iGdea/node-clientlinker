@@ -1,7 +1,7 @@
 import type { Flow } from 'clientlinker';
-import * as mysqlFlow from './mysql';
+import { mysqlHandler, methods } from './mysql';
 
-export = function(flow: Flow): void {
-	flow.run = mysqlFlow.flow;
-	flow.methods = mysqlFlow.methods;
-};
+export function mysqlFlow(flow: Flow): void {
+	flow.run = mysqlHandler;
+	flow.methods = methods;
+}

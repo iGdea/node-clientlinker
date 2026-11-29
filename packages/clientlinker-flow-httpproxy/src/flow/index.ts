@@ -1,8 +1,8 @@
 import type { Flow } from 'clientlinker';
-import httpproxy = require('./httpproxy');
-import methods = require('./methods');
+import { httpproxy } from './httpproxy';
+import { methods } from './methods';
 
-export = function(flow: Flow): void {
+export function httpproxyFlow(flow: Flow): void {
 	flow.run = httpproxy;
 	flow.methods = methods;
-};
+}

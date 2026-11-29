@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import { each } from 'lodash';
 import createDebug from 'debug';
 import depd from 'depd';
 import { Linker, LinkerOptions } from './linker';
@@ -26,7 +26,7 @@ export function clientlinker(options?: LinkerOptions): Linker {
 	const linker = new Linker(options);
 	// client options
 	if (options.clients) {
-		_.each(options.clients, (handler, name) => {
+		each(options.clients, (handler, name) => {
 			linker.client(name, handler);
 		});
 	}
@@ -34,7 +34,7 @@ export function clientlinker(options?: LinkerOptions): Linker {
 	if (options.customFlows) {
 		deprecate('`options.customFlows` will not be supported.');
 
-		_.each(options.customFlows, (handler, name) => {
+		each(options.customFlows, (handler, name) => {
 			linker.flow(name, flow => {
 				flow.run = handler;
 				if (handler.methods) flow.methods = handler.methods;

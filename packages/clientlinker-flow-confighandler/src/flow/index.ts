@@ -1,8 +1,8 @@
 import type { Flow } from 'clientlinker';
-import confighandler = require('./confighandler');
-import methods = require('./methods');
+import { confighandler } from './confighandler';
+import { methods } from './methods';
 
-export = function(flow: Flow): void {
+export function confighandlerFlow(flow: Flow): void {
 	flow.run = confighandler;
 	flow.methods = methods;
-};
+}

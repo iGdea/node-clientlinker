@@ -4,13 +4,13 @@
 
 import createDebug from 'debug';
 import LRUCache from 'lru-cache';
-import reqUniqKey = require('./req_uniq_key');
-import * as utils from '../lib/utils';
+import { getAesObj } from './req_uniq_key';
+import { formatLogTime } from '../lib/utils';
 import type { CheckOptions } from './types';
 
 const debug = createDebug('clientlinker-flow-httpproxy:route');
 
-function checkHttpproxyUniqKey(checkOptions: CheckOptions): boolean | undefined {
+export function checkHttpproxyUniqKey(checkOptions: CheckOptions): boolean | undefined {
 	const uniqkey = checkOptions.headers['xh-httpproxy-uniqkey'];
 	if (!uniqkey) {
 		debug('[%s] no uniqkey:%s', checkOptions.action, uniqkey);
@@ -19,7 +19,7 @@ function checkHttpproxyUniqKey(checkOptions: CheckOptions): boolean | undefined 
 			: undefined;
 	}
 
-	const aesObj = reqUniqKey.getAesObj(checkOptions.client);
+	const aesObj = getAesObj(checkOptions.client);
 	const httpproxyKeyRemain: number =
 		checkOptions.client.options.httpproxyKeyRemain || 5 * 1000;
 
@@ -44,8 +44,8 @@ function checkHttpproxyUniqKey(checkOptions: CheckOptions): boolean | undefined 
 			checkOptions.action,
 			remain,
 			httpproxyKeyRemain,
-			utils.formatLogTime(checkOptions.serverRouterTime),
-			utils.formatLogTime(new Date(+requestTime))
+			formatLogTime(checkOptions.serverRouterTime),
+			formatLogTime(new Date(+requestTime))
 		);
 		return false;
 	}
@@ -70,5 +70,3 @@ function checkHttpproxyUniqKey(checkOptions: CheckOptions): boolean | undefined 
 
 	return true;
 }
-
-export = checkHttpproxyUniqKey;

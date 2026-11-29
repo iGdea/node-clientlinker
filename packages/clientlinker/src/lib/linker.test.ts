@@ -1,8 +1,9 @@
-import path from 'path';
-import domain from 'domain';
+import { join } from 'path';
+import { create as createDomain } from 'domain';
+import type { Domain } from 'domain';
 import { describe, it, expect } from '@jest/globals';
-import clientlinker = require('../index');
-import confighandlerTest = require('clientlinker-flow-confighandler-test');
+import { clientlinker } from './main';
+import { confighandlerFlow, pkghandlerFlow } from 'clientlinker-flow-confighandler-test';
 
 const statistic = require('async-statistic');
 
@@ -68,8 +69,8 @@ describe('#base', () => {
 			}
 		});
 
-		linker1.flow('pkghandler', confighandlerTest.flows.pkghandler);
-		linker2.flow('pkghandler', confighandlerTest.flows.pkghandler);
+		linker1.flow('pkghandler', pkghandlerFlow);
+		linker2.flow('pkghandler', pkghandlerFlow);
 
 		const [clients1, clients2] = await Promise.all([
 			linker1.clients(),
@@ -88,7 +89,7 @@ describe('#base', () => {
 					flows: ['pkghandler']
 				},
 				client_its: {
-					pkghandler: path.join(__dirname, 'pkghandler/client_its')
+					pkghandler: join(__dirname, 'pkghandler/client_its')
 				}
 			}
 		});
@@ -127,8 +128,8 @@ describe('#base', () => {
 			}
 		});
 
-		linker.flow('pkghandler', confighandlerTest.flows.pkghandler);
-		linker.flow('confighandler', confighandlerTest.flows.confighandler);
+		linker.flow('pkghandler', pkghandlerFlow);
+		linker.flow('confighandler', confighandlerFlow);
 
 		const retPromise = linker.run('client.method');
 		const runtime = linker.lastRuntime!;
@@ -164,7 +165,7 @@ describe('#run_error', () => {
 			}
 		});
 
-		linker.flow('confighandler', confighandlerTest.flows.confighandler);
+		linker.flow('confighandler', confighandlerFlow);
 
 		const notExistsMethodPromise = linker.run('client.not_exit_method');
 
@@ -204,7 +205,7 @@ describe('#run_error', () => {
 			}
 		});
 
-		linker.flow('confighandler', confighandlerTest.flows.confighandler);
+		linker.flow('confighandler', confighandlerFlow);
 
 		const promise = linker.run('client.method');
 		await expect(promise).rejects.toEqual(new Error('errmsg'));
@@ -227,7 +228,7 @@ describe('#run_error', () => {
 				client: null as any
 			}
 		});
-		linker.flow('confighandler', confighandlerTest.flows.confighandler);
+		linker.flow('confighandler', confighandlerFlow);
 
 		await expect(linker.run('client.method')).rejects.toHaveProperty(
 			'message',
@@ -260,7 +261,7 @@ describe('#run_error', () => {
 					}
 				}
 			});
-			linker.flow('confighandler', confighandlerTest.flows.confighandler);
+			linker.flow('confighandler', confighandlerFlow);
 
 			const data = await linker.run('client.method');
 			expect(data).toBe(555);
@@ -291,7 +292,7 @@ describe('#run_error', () => {
 					}
 				}
 			});
-			linker.flow('confighandler', confighandlerTest.flows.confighandler);
+			linker.flow('confighandler', confighandlerFlow);
 
 			const data = await linker.run('client.method', null, null, { retry: 5 });
 			expect(data).toBe(555);
@@ -312,7 +313,7 @@ describe('#run_error', () => {
 				}
 			}
 		});
-		linker.flow('confighandler', confighandlerTest.flows.confighandler);
+		linker.flow('confighandler', confighandlerFlow);
 
 		await expect(linker.run('client.method')).rejects.toBeUndefined();
 	});
@@ -339,14 +340,14 @@ describe('#domain', () => {
 			}
 		});
 
-		linker.flow('confighandler', confighandlerTest.flows.confighandler);
+		linker.flow('confighandler', confighandlerFlow);
 
-		type MarkedDomain = domain.Domain & { _mark_assert?: number };
-		const dm: MarkedDomain = domain.create();
+		type MarkedDomain = Domain & { _mark_assert?: number };
+		const dm: MarkedDomain = createDomain();
 		dm._mark_assert = 234;
 
 		const expectActiveDomain = () => {
-			const active = (domain as unknown as { active?: MarkedDomain }).active;
+			const active = (process as unknown as { domain?: MarkedDomain }).domain;
 			expect(active).toBeTruthy();
 			expect(active!._mark_assert).toBe(234);
 		};
@@ -393,7 +394,7 @@ describe('#statistic', () => {
 			}
 		});
 
-		linker.flow('confighandler', confighandlerTest.flows.confighandler);
+		linker.flow('confighandler', confighandlerFlow);
 
 		const data = await statistic(() => linker.run('client.method'), { stack: true });
 

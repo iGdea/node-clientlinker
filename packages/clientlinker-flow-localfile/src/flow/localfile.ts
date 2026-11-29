@@ -1,6 +1,6 @@
 import PromiseMap from 'p-map';
 import { promises as fs } from 'fs';
-import vm from 'vm';
+import { runInNewContext } from 'vm';
 import createDebug from 'debug';
 import type { ClientRuntime, FlowRuntime, Linker } from 'clientlinker';
 
@@ -11,7 +11,7 @@ interface FileInfo {
 	file: string;
 }
 
-function localfile(runtime: ClientRuntime, callback: FlowRuntime): Promise<unknown> {
+export function localfile(runtime: ClientRuntime, callback: FlowRuntime): Promise<unknown> {
 	const client = runtime.client;
 	const options = client.options;
 
@@ -62,14 +62,12 @@ function checkExists(file: string, extnames: string[]): Promise<FileInfo[]> {
 	});
 }
 
-function parseContent(linker: Linker, content: string, extname: string): any {
+export function parseContent(linker: Linker, content: string, extname: string): any {
 	if (extname == 'json') {
 		return JSON.parse(content);
 	} else {
 		const data = { module: { exports: {} } };
-		vm.runInNewContext(content, data);
+		runInNewContext(content, data);
 		return data.module.exports;
 	}
 }
-
-export = Object.assign(localfile, { parseContent });

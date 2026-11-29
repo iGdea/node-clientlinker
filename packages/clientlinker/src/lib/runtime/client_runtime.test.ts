@@ -1,5 +1,5 @@
 import { describe, it, expect } from '@jest/globals';
-import clientlinker = require('../../index');
+import { clientlinker } from '../main';
 import { ClientRuntime } from './client_runtime';
 
 describe('#runtime', () => {

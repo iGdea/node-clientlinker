@@ -35,7 +35,7 @@ function initClient(client: ClientLike): Record<string, any> | undefined {
 	return client.pkghandlerModule;
 }
 
-export = function(flow: FlowLike): void {
+export function pkghandlerFlow(flow: FlowLike): void {
 	flow.run = pkghandler;
 	flow.methods = methods;
-};
+}

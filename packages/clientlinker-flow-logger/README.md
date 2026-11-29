@@ -25,7 +25,7 @@ npm i clientlinker-flow-logger --save
 # Usage
 
 ```javascript
-var clientlinker = require('clientlinker');
+var { clientlinker } = require('clientlinker');
 var linker = clientlinker({
   flows: ['logger', 'confighandler'],
   clients: {
@@ -40,8 +40,8 @@ var linker = clientlinker({
   }
 });
 
-linker.flow('confighandler', require('clientlinker-flow-confighandler'));
-linker.flow('logger', require('clientlinker-flow-logger'));
+linker.flow('confighandler', require('clientlinker-flow-confighandler').confighandlerFlow);
+linker.flow('logger', require('clientlinker-flow-logger').loggerFlow);
 
 // use
 linker.run('client.clientHanlder', null, {id: 13})

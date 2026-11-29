@@ -1,6 +1,6 @@
 import type { Flow } from 'clientlinker';
-import logger = require('./logger');
+import { logger } from './logger';
 
-export = function(flow: Flow): void {
+export function loggerFlow(flow: Flow): void {
 	flow.run = logger;
-};
+}

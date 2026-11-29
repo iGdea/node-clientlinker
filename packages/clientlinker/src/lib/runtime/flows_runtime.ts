@@ -1,6 +1,6 @@
 import createDebug from 'debug';
 import { FlowRuntime } from './flow_runtime';
-import * as utils from '../utils';
+import { newNotFoundError } from '../utils';
 import type { Flow } from '../flow';
 import type { ClientRuntime } from './client_runtime';
 
@@ -39,7 +39,7 @@ export class FlowsRuntime {
 		if (!runner) {
 			const runtime = this.runtime;
 			debug('flow out: %s', runtime.action);
-			return Promise.reject(utils.newNotFoundError('CLIENT NO FLOWS', runtime));
+			return Promise.reject(newNotFoundError('CLIENT NO FLOWS', runtime));
 		}
 
 		return runner.run();

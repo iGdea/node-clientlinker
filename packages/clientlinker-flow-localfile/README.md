@@ -25,7 +25,7 @@ npm i clientlinker-flow-localfile --save
 # Usage
 
 ```javascript
-var clientlinker = require('clientlinker');
+var { clientlinker } = require('clientlinker');
 var linker = clientlinker({
   flows: ['localfile'],
   clients: {
@@ -35,7 +35,7 @@ var linker = clientlinker({
   }
 });
 
-linker.flow('localfile', require('clientlinker-flow-localfile'));
+linker.flow('localfile', require('clientlinker-flow-localfile').localfileFlow);
 
 // use
 linker.run('client.js', null, {id: 13})

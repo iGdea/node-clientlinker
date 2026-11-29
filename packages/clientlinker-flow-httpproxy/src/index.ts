@@ -1,4 +1,2 @@
-import flow = require('./flow/index');
-import route = require('./route/index');
-
-export = Object.assign(flow, { route });
+export { httpproxyFlow } from './flow/index';
+export { httpproxyRoute, routeExpress, routeKoa } from './route/index';

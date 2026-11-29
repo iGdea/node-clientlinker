@@ -54,14 +54,14 @@ npm install clientlinker --save
 ```javascript
 // `clientlinker.conf.js` file content
 
-var clientlinker = require('clientlinker');
+var { clientlinker } = require('clientlinker');
 var linker = clientlinker(options);
 
 // Register flows
-linker.flow('confighandler', require('clientlinker-flow-confighandler'));
-linker.flow('logger', require('clientlinker-flow-logger'));
-linker.flow('httpproxy', require('clientlinker-flow-httpproxy'));
-linker.flow('pkghandler', require('clientlinker-flow-pkghandler'));
+linker.flow('confighandler', require('clientlinker-flow-confighandler').confighandlerFlow);
+linker.flow('logger', require('clientlinker-flow-logger').loggerFlow);
+linker.flow('httpproxy', require('clientlinker-flow-httpproxy').httpproxyFlow);
+linker.flow('pkghandler', require('clientlinker-flow-pkghandler').pkghandlerFlow);
 
 // Add clients outsid of config step
 linker.client(name, clientOptions);

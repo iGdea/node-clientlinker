@@ -1,4 +1,4 @@
-const KEY = Date.now() + process.pid + Math.floor(Math.random() * 10000);
+export const CONST_KEY = Date.now() + process.pid + Math.floor(Math.random() * 10000);
 const hasOwnProperty = Object.prototype.hasOwnProperty;
 
 type MapHandler = (item: any, key: any) => any;
@@ -23,9 +23,9 @@ export class DateKey {
 	}
 }
 
-const KEYS = new DateKey(KEY);
+const KEYS = new DateKey(CONST_KEY);
 
-export function stringify(data: any): any {
+export function jsonStringify(data: any): any {
 	if (!data || typeof data != 'object') return data;
 
 	return originalMap(data, function(item) {
@@ -34,7 +34,7 @@ export function stringify(data: any): any {
 		} else if (item instanceof Error) {
 			return {
 				type: KEYS.ERROR,
-				data: originalMap(item, stringify, {
+				data: originalMap(item, jsonStringify, {
 					message: item.message
 				})
 			};
@@ -44,14 +44,14 @@ export function stringify(data: any): any {
 				data: item.toJSON()
 			};
 		} else if (typeof item == 'object') {
-			return stringify(item);
+			return jsonStringify(item);
 		} else {
 			return item;
 		}
 	});
 }
 
-export function parse(data: any, KEY?: number | string): any {
+export function jsonParse(data: any, KEY?: number | string): any {
 	if (!data || typeof data != 'object' || !KEY) return data;
 	const KEYS = new DateKey(KEY);
 
@@ -63,7 +63,7 @@ export function parse(data: any, KEY?: number | string): any {
 				} else if (item.type == KEYS.ERROR) {
 					return originalMap(
 						item.data,
-						parse,
+						jsonParse,
 						new Error(item.data.message)
 					);
 				} else if (item.type == KEYS.DATE) {
@@ -71,7 +71,7 @@ export function parse(data: any, KEY?: number | string): any {
 				}
 			}
 
-			return parse(item, KEY);
+			return jsonParse(item, KEY);
 		} else {
 			return item;
 		}
@@ -93,5 +93,3 @@ function originalMap(list: any, handler: MapHandler, tmpData?: any): any {
 		return tmpData;
 	}
 }
-
-export { KEY as CONST_KEY };

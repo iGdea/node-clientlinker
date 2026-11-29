@@ -1,3 +1,3 @@
-export = function methods(): string[] {
+export function methods(): string[] {
 	return ['*'];
-};
+}
