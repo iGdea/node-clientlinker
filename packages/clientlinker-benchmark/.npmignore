@@ -8,3 +8,6 @@ package-lock.json
 test
 coverage
 benchmark
+src
+tsconfig.json
+jest.config.js

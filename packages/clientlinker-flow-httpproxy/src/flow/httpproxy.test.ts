@@ -4,8 +4,7 @@ import type { ClientRuntime } from 'clientlinker';
 import httpproxy = require('./httpproxy');
 import { initLinker, initTestSvrLinker } from '../test_utils';
 import type { RequestParams } from './types';
-
-const confighandlerTest = require('clientlinker-flow-confighandler-test');
+import confighandlerTest = require('clientlinker-flow-confighandler-test');
 
 interface PostResult {
 	err: unknown;

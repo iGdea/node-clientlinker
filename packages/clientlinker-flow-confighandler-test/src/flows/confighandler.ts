@@ -1,20 +1,16 @@
-const debug = require('debug')(
-	'clientlinker-flow-confighandler-test:flows/confighandler'
-);
+import createDebug from 'debug';
+import type { CallbackLike, ClientLike, FlowLike, RuntimeLike } from '../types';
 
-module.exports = function(flow) {
-	flow.run = confighandler;
-	flow.methods = methods;
-};
+const debug = createDebug('clientlinker-flow-confighandler-test:flows/confighandler');
 
-function methods(client) {
+function methods(client: ClientLike): string[] | undefined {
 	const options = client.options;
 	if (typeof options.confighandler == 'object') {
 		return Object.keys(options.confighandler);
 	}
 }
 
-function confighandler(runtime, callback) {
+function confighandler(runtime: RuntimeLike, callback: CallbackLike): unknown {
 	const client = runtime.client;
 	const options = client.options;
 	if (!options.confighandler) return callback.next();
@@ -28,3 +24,8 @@ function confighandler(runtime, callback) {
 		return callback.next();
 	}
 }
+
+export = function(flow: FlowLike): void {
+	flow.run = confighandler;
+	flow.methods = methods;
+};

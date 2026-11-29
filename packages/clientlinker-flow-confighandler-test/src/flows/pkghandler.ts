@@ -1,13 +1,9 @@
-const debug = require('debug')(
-	'clientlinker-flow-confighandler:flows/pkghandler'
-);
+import createDebug from 'debug';
+import type { CallbackLike, ClientLike, FlowLike, RuntimeLike } from '../types';
 
-module.exports = function(flow) {
-	flow.run = pkghandler;
-	flow.methods = methods;
-};
+const debug = createDebug('clientlinker-flow-confighandler-test:flows/pkghandler');
 
-function pkghandler(runtime, callback) {
+function pkghandler(runtime: RuntimeLike, callback: CallbackLike): unknown {
 	const client = runtime.client;
 	const mod = initClient(client);
 
@@ -22,12 +18,12 @@ function pkghandler(runtime, callback) {
 	}
 }
 
-function methods(client) {
+function methods(client: ClientLike): string[] | undefined {
 	const mod = initClient(client);
 	if (mod) return Object.keys(mod);
 }
 
-function initClient(client) {
+function initClient(client: ClientLike): Record<string, any> | undefined {
 	const options = client.options;
 	if (!options.pkghandler) return;
 
@@ -38,3 +34,8 @@ function initClient(client) {
 
 	return client.pkghandlerModule;
 }
+
+export = function(flow: FlowLike): void {
+	flow.run = pkghandler;
+	flow.methods = methods;
+};

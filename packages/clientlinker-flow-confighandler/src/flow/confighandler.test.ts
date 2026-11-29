@@ -1,8 +1,7 @@
 import { describe, it, expect } from '@jest/globals';
 import clientlinker = require('clientlinker');
 import confighandlerFlow = require('./index');
-
-const confighandlerTest = require('clientlinker-flow-confighandler-test');
+import confighandlerTest = require('clientlinker-flow-confighandler-test');
 
 describe('#confighandler', () => {
 	const linker = clientlinker({

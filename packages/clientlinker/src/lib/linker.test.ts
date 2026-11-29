@@ -2,8 +2,8 @@ import path from 'path';
 import domain from 'domain';
 import { describe, it, expect } from '@jest/globals';
 import clientlinker = require('../index');
+import confighandlerTest = require('clientlinker-flow-confighandler-test');
 
-const confighandlerTest = require('clientlinker-flow-confighandler-test');
 const statistic = require('async-statistic');
 
 describe('#base', () => {

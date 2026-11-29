@@ -1,11 +1,11 @@
-const linker = require('../lib/linker');
-const hdr = require('hdr-histogram-js');
+import * as hdr from 'hdr-histogram-js';
+import linker = require('../lib/linker');
 
 (async () => {
 	const h = hdr.build();
 	let lastTime = process.hrtime.bigint();
 
-	for(let i = 1000; i--;) {
+	for (let i = 1000; i--;) {
 		await linker.run('client.method');
 
 		const now = process.hrtime.bigint();

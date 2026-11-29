@@ -2,11 +2,10 @@ import path from 'path';
 import { describe, it, expect } from '@jest/globals';
 import clientlinker = require('clientlinker');
 import pkghandlerFlow = require('./index');
-
-const confighandlerTest = require('clientlinker-flow-confighandler-test');
+import confighandlerTest = require('clientlinker-flow-confighandler-test');
 
 describe('#pkghandler', () => {
-	const pkghandlerFile = 'clientlinker-flow-confighandler-test/lib/methods';
+	const pkghandlerFile = 'clientlinker-flow-confighandler-test/dist/lib/methods';
 	const linker = clientlinker({
 		flows: ['pkghandler'],
 		defaults: {

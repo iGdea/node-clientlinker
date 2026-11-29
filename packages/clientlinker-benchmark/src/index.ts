@@ -1,14 +1,13 @@
-const { spawnSync } = require('child_process');
-const glob = require('glob');
-const path = require('path');
+import path from 'path';
+import { spawnSync } from 'child_process';
+import glob from 'glob';
 
-const versions = glob.sync('*', { cwd: `${__dirname}/versions` })
+const VERSIONS_DIR = path.join(__dirname, '../versions');
+
+const versions = glob.sync('*', { cwd: VERSIONS_DIR })
 	.map(v => +v)
 	.sort((a, b) => a > b ? -1 : 1);
-const taskFiles = glob.sync('*.js', { cwd: `${__dirname}/run`, absolute: true });
-
-// console.log(versions, taskFiles);
-
+const taskFiles = glob.sync('*.js', { cwd: path.join(__dirname, 'run'), absolute: true });
 
 taskFiles.forEach(taskfile => {
 	versions.forEach(version => {
@@ -16,11 +15,10 @@ taskFiles.forEach(taskfile => {
 		console.log(` >>> run clientlinker, task: ${path.basename(taskfile)} pkg ver: ${version}`);
 		spawnSync(process.execPath,
 			[
-				`--require=${__dirname}/versions/${version}`,
+				`--require=${VERSIONS_DIR}/${version}`,
 				taskfile,
 				version === 9999 ? '--all' : '--only-clientlinker'
 			],
 			{ stdio: [ null, process.stdout, process.stderr ] });
 	});
-	// console.log(p.stdout.toString().trim());
 });

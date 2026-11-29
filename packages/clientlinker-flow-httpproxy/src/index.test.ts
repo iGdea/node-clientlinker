@@ -1,7 +1,6 @@
 import { describe, it, expect } from '@jest/globals';
 import { initLinker, initTestSvrLinker } from './test_utils';
-
-const confighandlerTest = require('clientlinker-flow-confighandler-test');
+import confighandlerTest = require('clientlinker-flow-confighandler-test');
 
 describe('#base', () => {
 	initTestSvrLinker({});

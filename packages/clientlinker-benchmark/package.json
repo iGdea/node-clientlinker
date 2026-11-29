@@ -2,9 +2,12 @@
   "name": "clientlinker-benchmark",
   "version": "1.2.4",
   "description": "clientlinker benchmark",
-  "main": "index.js",
+  "main": "dist/index.js",
   "private": true,
   "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "start": "node dist/index.js",
     "bootstrap": "cd versions; for i in *; do echo $i; cd $i; npm install; cd ..; done"
   },
   "keywords": [
@@ -32,6 +35,9 @@
     "hdr-histogram-js": "^2.0.1"
   },
   "devDependencies": {
+    "@types/benchmark": "^2.1.5",
+    "@types/glob": "^7.2.0",
+    "@types/node": "^20.19.43",
     "cross-env": "^7.0.3"
   }
 }

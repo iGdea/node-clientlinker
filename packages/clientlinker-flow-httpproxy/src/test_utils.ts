@@ -5,9 +5,9 @@ import clientlinker = require('clientlinker');
 import confighandlerFlow = require('clientlinker-flow-confighandler');
 import httpproxyFlow = require('./index');
 import proxyRoute = require('./route/index');
+import confighandlerTest = require('clientlinker-flow-confighandler-test');
 
 const express = require('express');
-const confighandlerTest = require('clientlinker-flow-confighandler-test');
 const debug = createDebug('clientlinker-flow-httpproxy:test_utils');
 
 type LinkerOptions = clientlinker.LinkerOptions;
