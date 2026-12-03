@@ -1,6 +1,6 @@
 {
   "name": "clientlinker-flow-logger",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "Logger flow for clientlinker",
   "main": "dist/flow/index.js",
   "types": "dist/flow/index.d.ts",
@@ -23,10 +23,10 @@
   "devDependencies": {
     "@types/debug": "^4.1.13",
     "@types/node": "^20.19.43",
-    "clientlinker": "^14.0.0",
-    "clientlinker-flow-confighandler": "^5.0.0",
+    "clientlinker": "^14.0.1",
+    "clientlinker-flow-confighandler": "^5.0.1",
     "clientlinker-flow-confighandler-test": "^4.0.0",
-    "clientlinker-flow-pkghandler": "^5.0.0",
+    "clientlinker-flow-pkghandler": "^5.0.1",
     "cross-env": "^7.0.3"
   },
   "repository": {

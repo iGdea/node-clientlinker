@@ -1,6 +1,6 @@
 {
   "name": "clientlinker",
-  "version": "14.0.0",
+  "version": "14.0.1",
   "description": "Linker all clients whether rpc, addon, http request, mock data, local file ...",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
