@@ -70,10 +70,13 @@ export class FlowsRuntime {
 	}
 
 	toJSON(): { runned: Array<{ name: string }> } {
-		return {
-			runned: this.runned.map(item => {
-				return item!.toJSON();
-			}),
-		};
+		const runned: Array<{ name: string }> = [];
+		this.runned.forEach(item => {
+			if (item) {
+				runned.push(item.toJSON());
+			}
+		});
+
+		return { runned };
 	}
 }
