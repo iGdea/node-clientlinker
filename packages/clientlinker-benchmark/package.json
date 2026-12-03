@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "prepare": "npm run build",
+    "prepare": "pnpm run build",
     "start": "node dist/index.js",
     "bootstrap": "cd versions; for i in *; do echo $i; cd $i; npm install; cd ..; done"
   },
@@ -29,8 +29,8 @@
   },
   "dependencies": {
     "benchmark": "^2.1.4",
-    "clientlinker": "^14.0.1",
-    "clientlinker-flow-confighandler-test": "^4.0.0",
+    "clientlinker": "workspace:^",
+    "clientlinker-flow-confighandler-test": "workspace:^",
     "globby": "^11.1.0",
     "hdr-histogram-js": "^2.0.1"
   },

@@ -7,16 +7,19 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v2
-
-      - uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 12.x
+          node-version: 22.x
+          cache: pnpm
           registry-url: 'https://registry.npmjs.org'
-      - run: npm ci
-      - run: npm run bootstrap --if-present
-      - run: npm run build --if-present
-      - run: npm run pub2 --if-present
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm run pub2
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: git push origin --tags

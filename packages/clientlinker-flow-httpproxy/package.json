@@ -6,8 +6,8 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "prepare": "npm run build",
-    "pretest": "npm run build",
+    "prepare": "pnpm run build",
+    "pretest": "pnpm run build",
     "test": "cross-env DEBUG=clientlinker-flow-httpproxy* jest"
   },
   "keywords": [
@@ -33,9 +33,9 @@
     "@types/lru-cache": "^5.1.1",
     "@types/node": "^20.19.43",
     "@types/request": "^2.48.13",
-    "clientlinker": "^14.0.1",
-    "clientlinker-flow-confighandler": "^5.0.1",
-    "clientlinker-flow-confighandler-test": "^4.0.0",
+    "clientlinker": "workspace:^",
+    "clientlinker-flow-confighandler": "workspace:^",
+    "clientlinker-flow-confighandler-test": "workspace:^",
     "cross-env": "^7.0.3",
     "express": "^4.17.1",
     "mkdirp": "^1.0.4"
