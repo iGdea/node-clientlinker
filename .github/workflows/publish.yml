@@ -18,8 +18,9 @@ jobs:
           cache: pnpm
           registry-url: 'https://registry.npmjs.org'
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
       - run: pnpm run pub2
+      - run: pnpm run build
+      - run: pnpm run pub3
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - run: git push origin --tags

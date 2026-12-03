@@ -4,9 +4,9 @@
   "scripts": {
     "lint": "eslint .",
     "ls": "pnpm -r ls --depth -1",
-    "changeset": "changeset",
-    "pub": "changeset version",
-    "pub2": "npm_config_registry=https://registry.npmjs.org/ changeset publish",
+    "pub": "changeset",
+    "pub2": "changeset version",
+    "pub3": "pnpm publish -r --no-git-checks",
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",
     "test-cov": "pnpm run build && jest --coverage --coverageReporters=lcov --coverageReporters=text-summary"
